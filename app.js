@@ -184,6 +184,36 @@
   });
 
   /* ---------- tear-off slips ---------- */
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+
+  // A copy of the slip rips at one corner, hangs for a moment, then drops.
+  // The torn gap is put in its place straight away, so the two edges match.
+  function tear(slip) {
+    const box = slip.getBoundingClientRect();
+    const width = slip.offsetWidth, height = slip.offsetHeight;
+    slip.replaceWith(make("i", "gone"));
+    if (still.matches) return;
+
+    const piece = make("div", "falling");
+    piece.setAttribute("aria-hidden", "true");
+    piece.append(make("span", "", "rg.ratn@gmail.com"));
+    Object.assign(piece.style, {
+      width: width + "px", height: height + "px",
+      left: box.left + (box.width - width) / 2 + "px",
+      top: box.top + (box.height - height) / 2 + "px"
+    });
+    document.body.append(piece);
+
+    const side = Math.random() < 0.5 ? -1 : 1;
+    piece.style.transformOrigin = side > 0 ? "100% 8%" : "0% 8%"; // the corner still attached
+    piece.animate([
+      { transform: "translate(0, 0) rotate(0deg)", opacity: 1, easing: "ease-out" },
+      { transform: `translate(0, 2px) rotate(${side * 9}deg)`, opacity: 1, offset: 0.2, easing: "ease-in-out" },
+      { transform: `translate(0, 4px) rotate(${side * 6}deg)`, opacity: 1, offset: 0.34, easing: "cubic-bezier(.5, 0, .9, .6)" },
+      { transform: `translate(${side * 14}px, 90px) rotate(${side * 17}deg)`, opacity: 1, offset: 0.68, easing: "linear" },
+      { transform: `translate(${side * 36}px, 260px) rotate(${side * 34}deg)`, opacity: 0 }
+    ], { duration: 1100, fill: "forwards" }).onfinish = () => piece.remove();
+  }
   const tabs = document.getElementById("tabs");
   for (let i = 0; i < 8; i++) {
     // Two slips are already gone, as on any notice board.
@@ -192,12 +222,11 @@
     slip.type = "button";
     slip.setAttribute("aria-label", "Tear off a slip and copy my email address");
     slip.addEventListener("click", async () => {
-      // The slip falls and leaves a torn gap. The last one always stays.
-      if (tabs.querySelectorAll(".slip:not(.torn)").length > 1) {
-        slip.classList.add("torn");
-        slip.disabled = true;
-        setTimeout(() => slip.replaceWith(make("i", "gone")), 500);
-      }
+      // The last slip always stays: it only gives a tug.
+      if (tabs.querySelectorAll(".slip").length > 1) tear(slip);
+      else if (!still.matches) slip.animate(
+        [{ translate: "0 0" }, { translate: "0 7px" }, { translate: "0 -2px" }, { translate: "0 0" }],
+        { duration: 420, easing: "ease-out" });
       try {
         await navigator.clipboard.writeText("rg.ratn@gmail.com");
         remarks.textContent = "copied rg.ratn@gmail.com. see you in your inbox.";

@@ -8,6 +8,7 @@
   --red: #b93a2c;
   --board: #27365a;
   --brass: #e5a22a;
+  --tear: polygon(0 7%, 9% 3%, 17% 0, 26% 6%, 34% 9%, 43% 4%, 52% 2%, 61% 8%, 70% 10%, 79% 4%, 86% 1%, 94% 5%, 100% 7%, 100% 100%, 0 100%);
   --title: "Libre Caslon Display", "Libre Caslon Text", Georgia, serif;
   --serif: "Libre Caslon Text", Georgia, serif;
   --sans: "Libre Franklin", "Helvetica Neue", Arial, sans-serif;
@@ -115,10 +116,12 @@ h1 { font: 400 clamp(2.1rem, 5vw, 3.7rem)/1 var(--title); text-transform: upperc
 footer { margin: 10px calc(-1 * clamp(14px, 3.6vw, 46px)) 0; text-align: center; font-size: .95rem; }
 footer p { padding: 0 14px 7px; }
 .tabs { display: grid; grid-template-columns: repeat(8, 1fr); border-top: 1.5px dashed var(--rule); }
-.slip { height: 112px; writing-mode: vertical-rl; rotate: 0deg; justify-self: stretch; font: 500 .7rem var(--sans); white-space: nowrap; border-right: 1px dashed var(--rule); display: flex; align-items: center; justify-content: center; transform-origin: top center; transition: translate .5s ease-in, rotate .5s ease-in, opacity .5s; }
+.slip { height: 112px; writing-mode: vertical-rl; rotate: 0deg; justify-self: stretch; font: 500 .7rem var(--sans); white-space: nowrap; border-right: 1px dashed var(--rule); display: flex; align-items: center; justify-content: center; transition: background-color .15s; }
 .slip:hover { background: #fff3c9; }
-.slip.torn { translate: 6px 60px; rotate: 14deg; opacity: 0; pointer-events: none; }
-.tabs .gone { border-right: 1px dashed var(--rule); background: var(--board); clip-path: polygon(0 6%, 18% 0, 34% 9%, 52% 2%, 70% 10%, 86% 1%, 100% 7%, 100% 100%, 0 100%); }
+.tabs .gone { border-right: 1px dashed var(--rule); background: var(--board); clip-path: var(--tear); }
+/* the piece in mid-air: same ragged edge as the gap it leaves */
+.falling { position: fixed; z-index: 20; pointer-events: none; filter: drop-shadow(0 6px 6px rgba(0,0,0,.35)); }
+.falling span { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; background: var(--paper); clip-path: var(--tear); writing-mode: vertical-rl; font: 500 .7rem var(--sans); white-space: nowrap; }
 
 /* ---------- story card ---------- */
 .js #stories { display: none; }
