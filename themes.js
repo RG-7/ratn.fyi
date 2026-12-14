@@ -3,7 +3,8 @@
   "use strict";
   const THEMES = [
     { id: "notice-board", name: "Notice board" },
-    { id: "railway", name: "Railway" }
+    { id: "railway", name: "Railway" },
+    { id: "cricket", name: "Cricket" }
   ];
 
   // Changes at midnight in India, whoever is visiting.
