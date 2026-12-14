@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ratn Govindam — the blueprint</title>
+  <meta name="description" content="Ratn Govindam, software engineer from Samastipur. Walk through the floor plan of what they have built.">
+  <link rel="canonical" href="https://ratn.fyi">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=IBM+Plex+Mono:wght@400;600&family=Kalam:wght@700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="sheet">
+    <header>
+      <div>
+        <h1>RATN GOVINDAM</h1>
+        <p><span lang="hi">रत्न गोविन्दम</span> · software engineer · floor plan of the things I've built</p>
+      </div>
+      <figure>
+        <img src="../../me.jpg" alt="Ratn Govindam, smiling, in a navy suit" width="1024" height="929">
+        <figcaption>fig. A — the builder</figcaption>
+      </figure>
+    </header>
+
+    <div class="wiring">
+      <p id="h-wiring">Wiring layer: pick a tool to see which rooms use it</p>
+      <div id="tools" role="group" aria-labelledby="h-wiring"></div>
+    </div>
+
+    <main>
+      <div class="plan" id="plan"></div>
+      <aside id="detail" aria-live="polite">
+        <p class="label">NOTE 01</p>
+        <h2>Walk in</h2>
+        <p>Each room is something I've built. Tap a room for its drawing notes.</p>
+      </aside>
+    </main>
+
+    <section class="bottom">
+      <div class="revisions">
+        <h2>Revision history</h2>
+        <table>
+          <thead><tr><th>Rev</th><th>When</th><th>Change</th></tr></thead>
+          <tbody id="revs"></tbody>
+        </table>
+      </div>
+      <dl class="titleblock">
+        <div><dt>Project</dt><dd>One engineer</dd></div>
+        <div><dt>Drawn by</dt><dd>Ratn Govindam</dd></div>
+        <div><dt>Site</dt><dd>Samastipur, Bihar</dd></div>
+        <div><dt>Scale</dt><dd>1 : 1 person</dd></div>
+        <div><dt>Status</dt><dd>Under construction</dd></div>
+        <div class="sign"><dt>Approved by</dt><dd><a href="mailto:rg.ratn@gmail.com?subject=Approved">you? sign here</a></dd></div>
+        <div class="wide"><dt>Contact</dt><dd><a href="mailto:rg.ratn@gmail.com">rg.ratn@gmail.com</a> · <a href="https://github.com/RG-7" target="_blank" rel="noreferrer">GitHub</a> · <a href="https://www.linkedin.com/in/ratn/" target="_blank" rel="noreferrer">LinkedIn</a></dd></div>
+      </dl>
+    </section>
+  </div>
+
+  <script src="../../content.js"></script>
+  <script src="app.js"></script>
+  <script src="../../themes.js"></script>
+</body>
+</html>
