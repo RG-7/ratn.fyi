@@ -7,7 +7,11 @@
     { id: "cricket", name: "Cricket" },
     { id: "terminal", name: "Terminal" },
     { id: "newspaper", name: "Newspaper" },
-    { id: "mithila", name: "Mithila" }
+    { id: "mithila", name: "Mithila" },
+    { id: "board-game", name: "Snakes and ladders" },
+    { id: "stamps", name: "Postage stamps" },
+    { id: "cinema", name: "Cinema poster" },
+    { id: "blueprint", name: "Blueprint" }
   ];
 
   // Changes at midnight in India, whoever is visiting.

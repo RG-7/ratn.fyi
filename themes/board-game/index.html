@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ratn Govindam — snakes and ladders</title>
+  <meta name="description" content="Ratn Govindam, software engineer from Samastipur. Roll the die and play through the journey.">
+  <link rel="canonical" href="https://ratn.fyi">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>RATN GOVINDAM</h1>
+    <p><span lang="hi">रत्न गोविन्दम</span> · software engineer from Samastipur · साँप-सीढ़ी</p>
+  </header>
+
+  <main>
+    <div class="controls">
+      <button type="button" id="die" aria-label="Roll the die"></button>
+      <div>
+        <p class="message" id="message" aria-live="polite">Roll the die to start.</p>
+        <p class="count"><span id="count">0 of 9 stories found</span> · or tap any coloured square</p>
+      </div>
+    </div>
+
+    <div class="board" id="board">
+      <svg id="art" viewBox="0 0 600 600" aria-hidden="true"></svg>
+      <img id="piece" src="../../me.jpg" alt="Your playing piece: Ratn's photo" width="1024" height="929">
+    </div>
+
+    <article id="card" aria-live="polite">
+      <p class="tag">How to play</p>
+      <h2>Play through my story</h2>
+      <p>Each coloured square is a place I've been or something I've built. Ladders take you up, snakes take you down.</p>
+    </article>
+
+    <p class="links">
+      <a href="mailto:rg.ratn@gmail.com">rg.ratn@gmail.com</a>
+      <a href="https://github.com/RG-7" target="_blank" rel="noreferrer">GitHub</a>
+      <a href="https://www.linkedin.com/in/ratn/" target="_blank" rel="noreferrer">LinkedIn</a>
+    </p>
+  </main>
+
+  <script src="../../content.js"></script>
+  <script src="app.js"></script>
+  <script src="../../themes.js"></script>
+</body>
+</html>

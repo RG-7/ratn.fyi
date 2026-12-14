@@ -1,0 +1,90 @@
+/* A cyanotype print: deep blue paper, white linework, amber for the live wires. */
+:root {
+  --blue: #12407a;
+  --deep: #0b2a52;
+  --line: #e8f1ff;
+  --faint: rgba(232,241,255,.55);
+  --amber: #ffc94a;
+  --hand: "Architects Daughter", cursive;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--deep); color: var(--line); font: 15px/1.55 var(--mono); padding: 18px 12px; }
+a { color: inherit; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
+
+.sheet { width: min(1160px, 100%); margin-inline: auto; padding: 24px 28px 30px; border: 2px solid var(--line); outline: 1px solid var(--faint); outline-offset: 6px;
+  background-color: var(--blue);
+  background-image: linear-gradient(rgba(232,241,255,.13) 1px, transparent 1px), linear-gradient(90deg, rgba(232,241,255,.13) 1px, transparent 1px), linear-gradient(rgba(232,241,255,.055) 1px, transparent 1px), linear-gradient(90deg, rgba(232,241,255,.055) 1px, transparent 1px);
+  background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px; box-shadow: 0 24px 44px -20px #000; }
+
+header { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+h1 { font: 400 clamp(2rem, 6.4vw, 4.4rem)/1.1 var(--hand); letter-spacing: .06em; }
+header [lang="hi"] { font-family: "Kalam", cursive; }
+figure { flex: none; text-align: center; font-size: .75rem; }
+/* the photo printed as a cyanotype */
+figure img { display: block; width: 118px; height: 118px; object-fit: cover; object-position: 50% 15%; border: 1.5px solid var(--line); filter: grayscale(1) contrast(1.15); mix-blend-mode: luminosity; margin-bottom: 4px; }
+
+.wiring { margin: 16px 0; border-block: 1px dashed var(--faint); padding: 10px 0; }
+#tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+#tools button { background: transparent; border: 1px solid var(--line); padding: 1px 10px; font-size: .82rem; }
+#tools button[aria-pressed="true"] { background: var(--amber); border-color: var(--amber); color: var(--deep); font-weight: 600; }
+
+main { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 24px; align-items: start; }
+.plan { display: grid; gap: 0; grid-template-columns: repeat(6, 1fr); grid-auto-rows: 190px; border: 4px solid var(--line);
+  grid-template-areas: "hall hall hall lab lab lab" "store store guard guard shop shop" "porch porch porch porch porch porch"; grid-template-rows: 210px 210px 90px; }
+.room { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 6px; min-width: 0; padding: 12px; background: transparent; border: 0; box-shadow: 0 0 0 2px var(--line); text-align: center; color: var(--line); text-decoration: none; transition: background-color .25s, opacity .25s; }
+.room:hover { background: rgba(232,241,255,.1); }
+.room[aria-pressed="true"] { background: rgba(232,241,255,.18); }
+/* a doorway: a gap in the wall and the swing of the door */
+.room:not(.porch)::after { content: ""; position: absolute; right: 18px; bottom: -2px; width: 30px; height: 30px; border-top: 1px dashed var(--line); border-left: 2px solid var(--line); border-radius: 100% 0 0 0; }
+.name { font: 400 1.25rem/1.2 var(--hand); letter-spacing: .08em; text-transform: uppercase; }
+.furniture { display: flex; flex: 1; min-height: 0; width: 100%; align-items: center; justify-content: center; }
+.furniture svg { width: min(100%, 230px); max-height: 100%; fill: none; stroke: var(--line); stroke-width: 1.4; }
+.furniture .hatch { fill: rgba(232,241,255,.3); }
+/* the figure, written as a dimension line */
+.dimension { display: flex; align-items: center; gap: 8px; width: 100%; font-size: .78rem; padding-right: 40px; }
+.dimension::before, .dimension::after { content: ""; flex: 1; min-width: 8px; height: 9px; border-inline: 1px solid var(--line); background: linear-gradient(var(--line), var(--line)) center / 100% 1px no-repeat; }
+.porch { flex-direction: row; justify-content: center; gap: 22px; background: repeating-linear-gradient(45deg, transparent 0 11px, rgba(232,241,255,.14) 11px 12px); }
+.welcome { font-family: var(--hand); font-size: 1.05rem; }
+.wired .room:not(.porch) { opacity: .3; }
+.wired .room.on { opacity: 1; background: rgba(255,201,74,.16); box-shadow: 0 0 0 3px var(--amber); z-index: 1; }
+.wired .room.on .furniture svg { stroke: var(--amber); }
+
+#detail { border: 1.5px solid var(--line); background: var(--deep); padding: 16px 18px; scroll-margin: 16px; }
+.label { font-size: .75rem; color: var(--amber); letter-spacing: .1em; }
+h2 { font: 400 1.45rem/1.25 var(--hand); margin: 4px 0 8px; }
+.figure b { font: 400 2.6rem/1.2 var(--hand); color: var(--amber); margin-right: 4px; }
+.made { border-top: 1px dashed var(--faint); margin-top: 10px; padding-top: 8px; font-size: .82rem; }
+
+.bottom { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 24px; margin-top: 28px; align-items: end; }
+table { width: 100%; border-collapse: collapse; font-size: .82rem; }
+th, td { border: 1px solid var(--faint); padding: 5px 8px; text-align: left; vertical-align: top; }
+th { font-weight: 600; }
+.titleblock { display: grid; grid-template-columns: 1fr 1fr; border: 2px solid var(--line); background: var(--deep); }
+.titleblock div { border: 1px solid var(--faint); padding: 6px 10px; min-width: 0; }
+.titleblock .wide { grid-column: 1 / -1; overflow-wrap: anywhere; }
+.titleblock dt { font-size: .66rem; letter-spacing: .14em; text-transform: uppercase; opacity: .75; }
+.titleblock dd { font-family: var(--hand); font-size: 1.05rem; }
+.sign a { color: var(--amber); }
+
+@media (max-width: 860px) {
+  body { padding: 12px 10px; }
+  .sheet { padding: 16px 12px 20px; }
+  header { align-items: flex-start; }
+  header p { font-size: .8rem; }
+  figure img { width: 76px; height: 76px; }
+  figcaption { display: none; }
+  main, .bottom { grid-template-columns: minmax(0, 1fr); }
+  .plan { grid-template-columns: 1fr 1fr; grid-template-areas: "hall hall" "lab lab" "guard store" "shop shop" "porch porch"; grid-template-rows: 180px 160px 170px 160px 100px; }
+  .name { font-size: 1rem; }
+  .dimension { padding-right: 34px; font-size: .7rem; }
+  /* half-width rooms: no room for dimension ticks */
+  .room[style*="guard"] .dimension, .room[style*="store"] .dimension { padding: 0 0 22px; justify-content: center; }
+  .room[style*="guard"] .dimension::before, .room[style*="guard"] .dimension::after,
+  .room[style*="store"] .dimension::before, .room[style*="store"] .dimension::after { display: none; }
+  .porch { flex-direction: column; gap: 4px; }
+  th:nth-child(2), td:nth-child(2) { width: 84px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

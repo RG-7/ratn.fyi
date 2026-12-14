@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ratn Govindam — the stamp album</title>
+  <meta name="description" content="Ratn Govindam, software engineer from Samastipur, told in postage stamps. Write them a postcard.">
+  <link rel="canonical" href="https://ratn.fyi">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Courier+Prime:wght@400;700&family=Kalam:wght@400;700&family=Rozha+One&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="album">
+    <header>
+      <p class="hindi" lang="hi">रत्न गोविन्दम</p>
+      <h1>Ratn Govindam</h1>
+      <p>Software engineer from Samastipur, in ten stamps.</p>
+      <p class="count" id="count" aria-live="polite">Tap a stamp to postmark it.</p>
+    </header>
+
+    <section aria-labelledby="h-places">
+      <h2 id="h-places">Series I · places</h2>
+      <ul class="row" id="places"></ul>
+    </section>
+
+    <section aria-labelledby="h-built">
+      <h2 id="h-built">Series II · things built</h2>
+      <ul class="row" id="built"></ul>
+    </section>
+
+    <section class="postcard" aria-labelledby="h-post">
+      <h2 id="h-post">Send me a postcard</h2>
+      <form id="form">
+        <div class="write">
+          <label for="text">Your message</label>
+          <textarea id="text" rows="5" required placeholder="Dear Ratn,"></textarea>
+        </div>
+        <div class="address">
+          <span class="slot" aria-hidden="true">stamp here</span>
+          <p>To: Ratn Govindam<br>rg.ratn@gmail.com</p>
+          <label for="from">From</label>
+          <input id="from" type="text" autocomplete="name" placeholder="your name">
+          <button type="submit">Post it</button>
+        </div>
+      </form>
+      <p class="note" id="note" aria-live="polite">It opens in your email app, ready to send.</p>
+    </section>
+
+    <p class="links">
+      <a href="https://github.com/RG-7" target="_blank" rel="noreferrer">GitHub</a>
+      <a href="https://www.linkedin.com/in/ratn/" target="_blank" rel="noreferrer">LinkedIn</a>
+    </p>
+  </main>
+
+  <dialog id="loupe" aria-labelledby="loupe-title">
+    <div id="detail"></div>
+    <form method="dialog"><button autofocus>back to the album</button></form>
+  </dialog>
+
+  <script src="../../content.js"></script>
+  <script src="app.js"></script>
+  <script src="../../themes.js"></script>
+</body>
+</html>
