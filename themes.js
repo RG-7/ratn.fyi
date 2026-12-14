@@ -11,7 +11,13 @@
     { id: "board-game", name: "Snakes and ladders" },
     { id: "stamps", name: "Postage stamps" },
     { id: "cinema", name: "Cinema poster" },
-    { id: "blueprint", name: "Blueprint" }
+    { id: "blueprint", name: "Blueprint" },
+    { id: "kites", name: "Kite flying" },
+    { id: "chai", name: "Chai stall" },
+    { id: "library", name: "Library cards" },
+    { id: "truck", name: "Truck art" },
+    { id: "radio", name: "Old radio" },
+    { id: "stars", name: "Night sky" }
   ];
 
   // Changes at midnight in India, whoever is visiting.

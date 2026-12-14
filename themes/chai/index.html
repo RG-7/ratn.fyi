@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ratn Govindam — चाय</title>
+  <meta name="description" content="Ratn Govindam, software engineer from Samastipur. Order a chai and read what they have built.">
+  <link rel="canonical" href="https://ratn.fyi">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Hind:wght@400;600;700&family=Yatra+One&family=Amita:wght@700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="awning" aria-hidden="true"></div>
+  <header class="signboard">
+    <img src="../../me.jpg" alt="Ratn Govindam" width="1024" height="929">
+    <div>
+      <p class="hindi" lang="hi">रत्न चाय वाले</p>
+      <h1>Ratn Govindam</h1>
+      <p>Software engineer from Samastipur. No tea for sale, only stories.</p>
+    </div>
+  </header>
+
+  <main>
+    <div class="shop">
+      <section class="board" aria-labelledby="h-menu">
+        <h2 id="h-menu">Today's menu</h2>
+        <ul id="menu"></ul>
+        <p class="chalk">Order anything. It's on the house.</p>
+      </section>
+
+      <section class="counter" id="counter" aria-label="The counter">
+        <svg viewBox="0 0 400 250" aria-hidden="true">
+          <defs><clipPath id="inside"><path d="M183 124H261L250 214Q222 219 194 214Z"/></clipPath></defs>
+          <g clip-path="url(#inside)">
+            <g id="tea"><rect x="170" y="140" width="110" height="90" fill="#b8702f"/><ellipse cx="222" cy="141" rx="46" ry="6" fill="#dca668"/></g>
+          </g>
+          <path class="stream" d="M200 68Q221 82 222 150V212" fill="none" stroke="#b8702f" stroke-width="6" stroke-linecap="round"/>
+          <path d="M180 120H264L252 216Q222 223 192 216Z" fill="rgba(255,255,255,.16)" stroke="#f6efe2" stroke-width="3"/>
+          <path d="M197 152l5 60M214 154l2 62M230 154l-2 62M247 152l-5 60" stroke="#f6efe2" stroke-width="2" opacity=".5"/>
+          <ellipse cx="222" cy="120" rx="42" ry="6" fill="none" stroke="#f6efe2" stroke-width="3"/>
+          <g class="steam" fill="none" stroke="#fff8ea" stroke-width="4" stroke-linecap="round">
+            <path d="M204 108q-12-14 0-28t0-28"/><path d="M224 106q12-16 0-32t2-30"/><path d="M244 108q-10-14 2-26t-2-26"/>
+          </g>
+          <g class="kettle">
+            <path d="M62 44Q110 -14 158 44" fill="none" stroke="#3d2a20" stroke-width="10" stroke-linecap="round"/>
+            <path d="M152 72Q176 68 182 48L198 38L194 58Q188 88 156 98Z" fill="#aab4bb"/>
+            <path d="M58 50Q110 34 162 50L170 108Q110 124 50 108Z" fill="#c3ccd2"/>
+            <path d="M70 56Q64 84 66 104" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".6"/>
+            <path d="M56 100Q110 114 164 100" fill="none" stroke="#8d979e" stroke-width="3"/>
+            <ellipse cx="110" cy="46" rx="42" ry="9" fill="#98a3aa"/><circle cx="110" cy="34" r="8" fill="#3d2a20"/>
+          </g>
+          <rect y="218" width="400" height="32" fill="#6e3f22"/><rect y="218" width="400" height="7" fill="#96592f"/>
+          <g transform="translate(316 170)"><path d="M0 8H52L44 48H8Z" fill="#b85c33"/><ellipse cx="26" cy="8" rx="26" ry="5" fill="#d17a4b"/></g>
+        </svg>
+        <article class="slip" id="slip" aria-live="polite">
+          <p class="tag">order slip</p>
+          <h2>Nothing on the counter yet</h2>
+          <p>Pick something from the board and I'll pour it.</p>
+        </article>
+      </section>
+    </div>
+
+    <section class="rounds" aria-labelledby="h-rounds">
+      <h2 id="h-rounds">Where I've had my chai</h2>
+      <ol id="stops"></ol>
+    </section>
+
+    <section class="khata" aria-labelledby="h-khata">
+      <h2 id="h-khata">Your tab <span lang="hi">उधार खाता</span></h2>
+      <ol id="tab"><li class="empty">Nothing ordered yet.</li></ol>
+      <p id="total">0 of 6 tried</p>
+      <form id="form">
+        <label for="note">Nothing to pay. Leave a note instead.</label>
+        <textarea id="note" rows="3" required placeholder="Hello Ratn,"></textarea>
+        <button type="submit">Settle up</button>
+      </form>
+      <p id="sent" aria-live="polite">It opens in your email app, addressed to rg.ratn@gmail.com.</p>
+      <p class="links"><a href="https://github.com/RG-7" target="_blank" rel="noreferrer">GitHub</a> · <a href="https://www.linkedin.com/in/ratn/" target="_blank" rel="noreferrer">LinkedIn</a></p>
+    </section>
+  </main>
+
+  <script src="../../content.js"></script>
+  <script src="app.js"></script>
+  <script src="../../themes.js"></script>
+</body>
+</html>
