@@ -7,20 +7,20 @@
   const restore = document.getElementById("restore");
   const ROW = ["Now", "Built", "Worked", "Studied", "Next"];
 
-  // id, periods, row, start, highlighter, printed name, printed detail, remark
+  // id, periods, row, start, highlighter, printed name, printed detail
   const blocks = [
-    ["walker", 3, 0, 0, "now", "Walker Digital Table Systems", "Associate Software Developer", "since July 2026. Java, Spring Boot, Kafka. In one effort, operations went from 3–5 s to under 1 s."],
-    ["invory", 2, 0, 3, "now", "Invory", "inventory platform, in progress", "multi-tenant inventory that bends to each business. Go, PostgreSQL, Redis."],
-    ["devagent", 1, 0, 5, "now", "Dev Agent", "in progress", "an AI assistant that works inside a real dev environment. Java, local models."],
-    ["timetable", 3, 1, 0, "built", "Timetable Management System", "8,000+ users · ₹20 lakh funded", "academic scheduling without clashes: courses, faculty, rooms, time slots. Go, Flutter, PostgreSQL."],
-    ["agent", 2, 1, 3, "built", "AI Test Automation", "14,000+ test cases", "agents that run the application in a browser and judge the result. Python, Playwright, pgvector."],
-    ["army", 1, 1, 5, "built", "Banned App Check", "Indian Army", "finds banned apps on a device. Tested by more than 250 soldiers."],
-    ["defronix", 2, 2, 0, "worked", "Defronix", "cyber security intern", "analyst intern, June 2023 to January 2024."],
-    ["rapsapp", 2, 2, 3, "worked", "RAPSAPP", "freelance Flutter developer", "mobile work, June to July 2024."],
-    ["sliet", 2, 3, 0, "studied", "Diploma, SLIET", "2020 – 2023", "Computer Science. where it started."],
-    ["btech", 2, 3, 3, "studied", "B.Tech, Thapar", "2023 – 2026", "Computer Science, CGPA 7.45."],
-    ["hello", 3, 4, 0, "next", "This slot is free.", "write to me →", "work, ideas or just hello: rg.ratn@gmail.com"]
-  ].map(([id, len, d, s, kind, name, detail, about]) => ({ id, len, kind, name, detail, about, home: { d, s } }));
+    ["walker", 3, 0, 0, "now", "Walker Digital Table Systems", "Associate Software Developer"],
+    ["invory", 2, 0, 3, "now", "Invory", "inventory platform, in progress"],
+    ["devagent", 1, 0, 5, "now", "Dev Agent", "in progress"],
+    ["timetable", 3, 1, 0, "built", "Timetable Management System", "8,000+ users · ₹20 lakh funded"],
+    ["agent", 2, 1, 3, "built", "AI Test Automation", "14,000+ test cases"],
+    ["army", 1, 1, 5, "built", "Banned App Check", "Indian Army"],
+    ["defronix", 2, 2, 0, "worked", "Defronix", "cyber security intern"],
+    ["rapsapp", 2, 2, 3, "worked", "RAPSAPP", "freelance Flutter developer"],
+    ["sliet", 2, 3, 0, "studied", "Diploma, SLIET", "2020 – 2023"],
+    ["btech", 2, 3, 3, "studied", "B.Tech, Thapar", "2023 – 2026"],
+    ["hello", 3, 4, 0, "next", "This slot is free.", "write to me →"]
+  ].map(([id, len, d, s, kind, name, detail]) => ({ id, len, kind, name, detail, home: { d, s } }));
 
   const printed = () => Object.fromEntries(blocks.map(b => [b.id, b.home]));
   let placed = printed();
@@ -94,16 +94,17 @@
       (others.length ? ` also shifted ${others.map(o => o.id === "hello" ? "the free slot" : o.name).join(", ")}.` : " nothing else had to move.");
   }
 
-  // On phones the remarks box is far below, so the note opens under the entry.
-  const note = make("p", "scrawl note");
+  /* ---------- the story card ---------- */
+  const card = document.getElementById("card");
+  const cardBody = document.getElementById("card-body");
+
   function tell(b) {
-    const text = `${b.name.replace(/\.$/, "")}: ${b.about}`;
-    remarks.textContent = text;
-    note.textContent = b.about;
-    note.style.setProperty("--o", b.el.style.getPropertyValue("--o"));
-    b.el.after(note);
-    if (b.id === "hello") location.href = "mailto:rg.ratn@gmail.com";
+    if (b.id === "hello") { location.href = "mailto:rg.ratn@gmail.com"; return; }
+    cardBody.replaceChildren(document.querySelector(`#stories [data-id="${b.id}"]`).cloneNode(true));
+    card.dataset.kind = b.kind;
+    card.showModal();
   }
+  card.addEventListener("click", e => { if (e.target === card) card.close(); });
 
   function slotNear(b, x, y) {
     let best, bestDistance = Infinity;
@@ -181,6 +182,27 @@
     draw();
     remarks.textContent = "back to the printed copy.";
   });
+
+  /* ---------- tear-off slips ---------- */
+  const tabs = document.getElementById("tabs");
+  for (let i = 0; i < 8; i++) {
+    // Two slips are already gone, as on any notice board.
+    if (i === 2 || i === 6) { tabs.append(make("i", "gone")); continue; }
+    const slip = make("button", "slip", "rg.ratn@gmail.com");
+    slip.type = "button";
+    slip.setAttribute("aria-label", "Tear off a slip and copy my email address");
+    slip.addEventListener("click", async () => {
+      slip.classList.add("torn");
+      slip.disabled = true;
+      try {
+        await navigator.clipboard.writeText("rg.ratn@gmail.com");
+        remarks.textContent = "copied rg.ratn@gmail.com. see you in your inbox.";
+      } catch (e) {
+        remarks.textContent = "my email is rg.ratn@gmail.com";
+      }
+    });
+    tabs.append(slip);
+  }
 
   draw();
 })();
