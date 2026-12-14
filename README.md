@@ -2,10 +2,13 @@
 
 My portfolio, with a different look each day. Plain HTML, CSS and JavaScript, no build step.
 
-- `themes.js`: the list of themes and which one shows today (changes at midnight in India)
+- `themes.js`: the list of themes and the calendar. Each month is its own shuffle: no theme repeats within a month, and a 31-day month repeats only one. The day changes at midnight in India.
+- `/`: shows today's theme without changing the address
+- `themes/`: the collection page, with this month's calendar and every theme
 - `themes/<name>/`: one folder per theme
+- `themes/shots/`: a screenshot of each theme, 720px wide
 - `content.js`: facts shared by the themes (the notice board still keeps its own text)
 
-To add a theme: make `themes/<name>/index.html`, load `../../themes.js` in it, and add one line to the list in `themes.js`.
+To add a theme: make `themes/<name>/index.html`, load `../../themes.js` in it, add one line to the list in `themes.js`, and save a screenshot as `themes/shots/<name>.jpg`. Adding a theme reshuffles the calendar.
 
 Run it with `python3 -m http.server 4173`. Preview any theme with `/?theme=<name>`.
