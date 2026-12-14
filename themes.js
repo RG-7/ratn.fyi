@@ -13,7 +13,8 @@
     { id: "cinema", name: "Cinema poster" },
     { id: "blueprint", name: "Blueprint" },
     { id: "kites", name: "Kite flying" },
-    { id: "chai", name: "Chai stall" }
+    { id: "chai", name: "Chai stall" },
+    { id: "library", name: "Library cards" }
   ];
 
   // Changes at midnight in India, whoever is visiting.

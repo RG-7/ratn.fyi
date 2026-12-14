@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ratn Govindam — the card catalogue</title>
+  <meta name="description" content="Ratn Govindam, software engineer from Samastipur, filed in a library card catalogue.">
+  <link rel="canonical" href="https://ratn.fyi">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Libre+Caslon+Display&family=Tiro+Devanagari+Hindi&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <p lang="hi">पुस्तकालय</p>
+    <h1>Ratn Govindam</h1>
+    <p>Software engineer from Samastipur, filed for your convenience. Pull a drawer.</p>
+  </header>
+
+  <main>
+    <nav class="cabinet" id="cabinet" aria-label="Card catalogue drawers"></nav>
+
+    <section class="tray" id="tray" aria-labelledby="tray-name">
+      <h2 id="tray-name"></h2>
+      <div id="cards"></div>
+    </section>
+
+    <section class="due" aria-labelledby="h-due">
+      <h2 id="h-due">Date due</h2>
+      <p>Borrower: you</p>
+      <ol id="stamps"><li class="empty">Borrow a card and it gets stamped here.</li></ol>
+    </section>
+  </main>
+
+  <footer><a href="https://github.com/RG-7" target="_blank" rel="noreferrer">GitHub</a> · <a href="https://www.linkedin.com/in/ratn/" target="_blank" rel="noreferrer">LinkedIn</a></footer>
+
+  <script src="../../content.js"></script>
+  <script src="app.js"></script>
+  <script src="../../themes.js"></script>
+</body>
+</html>
