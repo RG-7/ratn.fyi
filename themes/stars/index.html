@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ratn Govindam — the night sky</title>
+  <meta name="description" content="Ratn Govindam, software engineer from Samastipur. Join the stars to see what they have built.">
+  <link rel="canonical" href="https://ratn.fyi">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Hind:wght@400;600&family=Tiro+Devanagari+Hindi&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="sky">
+    <svg class="field" id="field" aria-hidden="true"></svg>
+
+    <header>
+      <img src="../../me.jpg" alt="Ratn Govindam" width="1024" height="929">
+      <div>
+        <h1>Ratn Govindam <span lang="hi">रत्न गोविन्दम</span></h1>
+        <p>Software engineer from Samastipur. Some nights the things I've built are up there.</p>
+      </div>
+    </header>
+
+    <main>
+      <div class="scope">
+        <svg id="chart" viewBox="0 0 100 100" aria-label="Constellation"><g id="lines"></g><g id="points"></g></svg>
+      </div>
+      <article id="panel" aria-live="polite"></article>
+    </main>
+
+    <nav id="list" aria-label="Constellations"></nav>
+
+    <svg class="terrace" viewBox="0 0 600 90" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+      <g fill="#05040c" stroke="#05040c">
+        <path d="M170 62H360V70H170Z"/>
+        <path d="M178 68V90M352 68V90" stroke-width="7"/>
+        <circle cx="196" cy="48" r="11"/>
+        <path d="M206 58Q214 44 232 50L270 54L296 36L304 40L282 62H214Z"/>
+        <path d="M300 38L322 62H312L292 46Z"/>
+        <path d="M410 90V62q14-8 28 0v28ZM404 60h40v6h-40Z"/>
+        <path d="M424 60V44M424 50q-16-4-18-18q16 2 18 18M424 46q14-6 14-22q-16 6-14 22" fill="none" stroke-width="4"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="ground">
+    <section aria-labelledby="h-moons">
+      <h2 id="h-moons">Under four moons</h2>
+      <ol id="moons"></ol>
+    </section>
+
+    <section class="wish" aria-labelledby="h-wish">
+      <h2 id="h-wish">A shooting star. Say something.</h2>
+      <form id="form">
+        <label for="note">Your message</label>
+        <textarea id="note" rows="4" required placeholder="Hello Ratn,"></textarea>
+        <button type="submit">Send it up</button>
+      </form>
+      <p id="sent" aria-live="polite">It opens in your email app, addressed to rg.ratn@gmail.com.</p>
+      <p class="links"><a href="https://github.com/RG-7" target="_blank" rel="noreferrer">GitHub</a> · <a href="https://www.linkedin.com/in/ratn/" target="_blank" rel="noreferrer">LinkedIn</a></p>
+    </section>
+  </div>
+
+  <span class="meteor" id="meteor" aria-hidden="true"></span>
+
+  <script src="../../content.js"></script>
+  <script src="app.js"></script>
+  <script src="../../themes.js"></script>
+</body>
+</html>

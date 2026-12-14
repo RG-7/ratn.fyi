@@ -16,7 +16,8 @@
     { id: "chai", name: "Chai stall" },
     { id: "library", name: "Library cards" },
     { id: "truck", name: "Truck art" },
-    { id: "radio", name: "Old radio" }
+    { id: "radio", name: "Old radio" },
+    { id: "stars", name: "Night sky" }
   ];
 
   // Changes at midnight in India, whoever is visiting.
