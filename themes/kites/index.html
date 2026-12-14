@@ -4,36 +4,50 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ratn Govindam — पतंग</title>
-  <meta name="description" content="Ratn Govindam, software engineer from Samastipur. Each kite is something they have built.">
+  <meta name="description" content="Ratn Govindam, software engineer from Samastipur. An evening sky where each kite is something they have built.">
   <link rel="canonical" href="https://ratn.fyi">
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amita:wght@700&family=Hind:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amita:wght@400;700&family=Hind:wght@400;600;700&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <h1>Ratn Govindam <span lang="hi">रत्न गोविन्दम</span></h1>
-    <p>Software engineer from Samastipur. Drag a kite around, tap it to read.</p>
-  </header>
+  <div class="sky" id="sky">
+    <div class="sun" aria-hidden="true"></div>
+    <div class="clouds" aria-hidden="true"></div>
+    <div class="faraway" id="faraway" aria-hidden="true"></div>
+    <svg class="city far" id="far" aria-hidden="true"></svg>
+
+    <header>
+      <p class="hindi" lang="hi">रत्न गोविन्दम</p>
+      <h1>Ratn Govindam</h1>
+      <p class="sub">Software engineer from Samastipur</p>
+      <p class="hint">Tap a kite to bring it close. Drag to fly it.</p>
+    </header>
+
+    <svg class="city near" id="near" aria-hidden="true"></svg>
+    <svg class="strings" id="strings" aria-hidden="true"></svg>
+    <svg class="flyer" id="flyer" viewBox="0 0 100 150" aria-hidden="true">
+      <g fill="#140a24">
+        <circle cx="50" cy="30" r="13"/>
+        <path d="M34 48Q50 40 66 48L70 96H62L60 148H52L50 108L48 148H40L38 96H30Z"/>
+        <path d="M36 52L22 74L42 66L46 60ZM64 52L78 70L58 66L54 60Z"/>
+        <rect x="39" y="58" width="22" height="13" rx="3" fill="#c8324a"/>
+        <path d="M33 64.5h6M61 64.5h6" stroke="#f2b25c" stroke-width="5" stroke-linecap="round"/>
+      </g>
+    </svg>
+    <div id="kites"></div>
+
+    <article id="tag" aria-labelledby="tag-title" hidden>
+      <button type="button" id="release">let it fly ✕</button>
+      <div id="story"></div>
+    </article>
+  </div>
 
   <main>
-    <div class="stage">
-      <div class="sky" id="sky">
-        <svg id="strings" aria-hidden="true"></svg>
-        <div class="roofs" aria-hidden="true"></div>
-        <div class="spool" aria-hidden="true"></div>
-      </div>
-      <article id="card" aria-live="polite">
-        <p class="tag">पतंग · kite season</p>
-        <h2>Six kites in the air</h2>
-        <p>One has my face on it. The other five are things I've built.</p>
-      </article>
-    </div>
-
     <section aria-labelledby="h-roofs">
-      <h2 id="h-roofs">Rooftops I've flown from</h2>
+      <h2 id="h-roofs">The rooftops I've flown from</h2>
       <ol id="stops"></ol>
     </section>
 
@@ -41,7 +55,7 @@
       <h2 id="h-send">Tie a note to a kite</h2>
       <form id="form">
         <label for="note">Your message</label>
-        <textarea id="note" rows="3" required placeholder="Hello Ratn,"></textarea>
+        <textarea id="note" rows="4" required placeholder="Hello Ratn,"></textarea>
         <button type="submit">Send it up</button>
       </form>
       <p id="sent" aria-live="polite">It opens in your email app, addressed to rg.ratn@gmail.com.</p>
