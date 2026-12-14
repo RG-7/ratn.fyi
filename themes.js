@@ -25,7 +25,8 @@
     { id: "puppet", name: "Puppet show" },
     { id: "map", name: "Vintage map" },
     { id: "monsoon", name: "Monsoon window" },
-    { id: "arcade", name: "Arcade machine" }
+    { id: "arcade", name: "Arcade machine" },
+    { id: "toys", name: "Toy shop" }
   ];
 
   // Changes at midnight in India, whoever is visiting.
