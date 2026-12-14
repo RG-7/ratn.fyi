@@ -1,0 +1,96 @@
+/* A walnut valve radio on a teal wall: cloth grille, lit glass dial, bakelite knobs. */
+:root {
+  --wall: #234e52;
+  --walnut: #6b3a1f;
+  --cream: #f4e7c5;
+  --amber: #ffcf73;
+  --red: #c62f22;
+  --ink: #2a170c;
+  --deco: "Limelight", Georgia, serif;
+  --body: "Old Standard TT", Georgia, serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--wall) repeating-linear-gradient(90deg, rgba(255,255,255,.035) 0 26px, transparent 26px 52px); color: var(--cream); font: 17px/1.6 var(--body); overflow-x: hidden; }
+a { color: inherit; }
+button, textarea, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+header { text-align: center; padding: 22px 16px 18px; }
+header [lang="hi"] { font: 700 2.2rem/1.4 "Amita", var(--body); color: var(--amber); }
+h1 { font: 400 clamp(2rem, 5vw, 3.4rem)/1.2 var(--deco); }
+
+main { width: min(1140px, 100% - 24px); margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+main section { grid-column: 1 / -1; }
+
+.radio { background: repeating-linear-gradient(92deg, rgba(0,0,0,.14) 0 3px, transparent 3px 14px, rgba(255,190,120,.07) 14px 17px, transparent 17px 33px), var(--walnut); border-radius: 180px 180px 18px 18px; padding: 30px 26px 20px; box-shadow: inset 0 3px 0 rgba(255,220,170,.35), inset 0 -8px 14px rgba(0,0,0,.45), 0 24px 36px rgba(0,0,0,.4); }
+.grille { position: relative; height: 190px; border-radius: 140px 140px 10px 10px; border: 6px solid #d9a860;
+  background: repeating-linear-gradient(90deg, transparent 0 22px, #5a2f17 22px 32px), repeating-linear-gradient(0deg, #b89a68 0 2px, #cdb384 2px 4px); box-shadow: inset 0 6px 18px rgba(0,0,0,.45); }
+.badge { position: absolute; left: 50%; bottom: 12px; translate: -50% 0; font: 400 1.5rem/1.4 var(--deco); color: var(--ink); background: linear-gradient(#f6dfa0, #c89a45); border-radius: 30px; padding: 0 24px; box-shadow: 0 3px 6px rgba(0,0,0,.4); }
+/* the green "magic eye" closes as the signal gets stronger */
+.eye { position: absolute; left: 50%; top: 24px; width: 54px; height: 54px; translate: -50% 0; border-radius: 50%; border: 5px solid #c89a45; --shadow: 8deg;
+  background: radial-gradient(circle, #10240f 0 24%, transparent 26%), conic-gradient(from calc(180deg - var(--shadow) / 2), #0d3b14 var(--shadow), #63ff7a 0); box-shadow: 0 0 18px rgba(99,255,122,.55); }
+
+.dial { position: relative; margin-top: 16px; height: 116px; border: 6px solid #d9a860; border-radius: 10px; background: linear-gradient(#ffe6ad, var(--amber)); color: var(--ink); box-shadow: inset 0 0 24px rgba(160,80,0,.55), 0 0 22px rgba(255,190,80,.35); padding: 0 20px; }
+.marks { position: relative; height: 100%; margin: 0 11px;
+  background: repeating-linear-gradient(90deg, var(--ink) 0 1px, transparent 1px calc(100% / 29)) bottom / 100% 14px no-repeat; }
+.marks span { position: absolute; top: 12px; translate: -50% 0; font-weight: 700; font-size: .8rem; line-height: 1.25; text-align: center; white-space: nowrap; }
+.marks span:nth-child(even) { top: 56px; }
+.marks small { display: block; font-weight: 400; font-size: .7rem; opacity: .7; }
+/* the native slider lies over the glass; its thumb is the needle */
+#tune { position: absolute; inset: 0 20px; width: calc(100% - 40px); height: 100%; background: none; -webkit-appearance: none; appearance: none; cursor: ew-resize; }
+#tune::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 104px; border: 0; background: linear-gradient(90deg, transparent 9px, var(--red) 9px 13px, transparent 13px); }
+#tune::-moz-range-thumb { width: 22px; height: 104px; border: 0; border-radius: 0; background: linear-gradient(90deg, transparent 9px, var(--red) 9px 13px, transparent 13px); }
+
+.keys { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; margin-top: 16px; }
+.keys button { min-width: 0; min-height: 52px; padding: 4px 2px; font-weight: 700; font-size: .78rem; line-height: 1.2; color: var(--ink); background: linear-gradient(#fffaea, #dccb9f); border: 0; border-radius: 3px 3px 8px 8px; box-shadow: 0 5px 0 #8d784c; }
+.keys button[aria-pressed="true"] { translate: 0 4px; box-shadow: 0 1px 0 #8d784c; background: linear-gradient(#ffe3a0, #e4bd63); }
+
+.knobs { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; }
+.knob { display: flex; flex-direction: column; align-items: center; gap: 4px; background: none; border: 0; font-size: .85rem; min-width: 100px; }
+.knob i { width: 62px; height: 62px; border-radius: 50%; rotate: var(--turn, -135deg); box-shadow: 0 6px 10px rgba(0,0,0,.5);
+  background: linear-gradient(var(--cream) 0 0) 50% 5px / 4px 18px no-repeat, radial-gradient(circle, #3a2013 0 42%, transparent 43%), repeating-conic-gradient(#1c0f08 0 9deg, #3a2013 9deg 18deg); }
+#sound[aria-pressed="true"] i { --turn: 45deg; }
+#freq { font: 400 1.5rem var(--deco); color: var(--amber); }
+
+/* the broadcast, printed as it arrives */
+.programme { position: relative; min-height: 470px; background: var(--cream); color: var(--ink); border-radius: 8px; padding: 26px 30px; overflow: hidden; box-shadow: 0 20px 30px rgba(0,0,0,.35); }
+#noise { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; image-rendering: pixelated; }
+#story img { width: 110px; height: 110px; object-fit: cover; object-position: 50% 20%; border-radius: 50%; border: 5px solid #d9a860; margin-bottom: 8px; }
+.tools { color: var(--red); font-weight: 700; font-size: .92rem; }
+#story h2 { font: 400 1.7rem/1.35 var(--deco); margin-bottom: 6px; }
+.figure b { font: 400 2.8rem/1.3 var(--deco); color: var(--red); margin-right: 6px; }
+.static { font-size: 1.3rem; text-align: center; padding-top: 150px; }
+
+section { margin-top: 26px; }
+section h2 { font: 400 1.9rem/1.4 var(--deco); color: var(--amber); text-align: center; margin-bottom: 14px; }
+h2 [lang="hi"] { font: 700 1.9rem "Amita", var(--body); margin-right: 8px; }
+#schedule { list-style: none; max-width: 760px; margin: 0 auto; }
+#schedule li { display: grid; grid-template-columns: 170px 1fr; gap: 18px; padding: 14px 0; border-top: 1px solid rgba(244,231,197,.35); }
+.when { font-weight: 700; color: var(--amber); }
+#schedule h3 { font: 400 1.25rem/1.4 var(--deco); }
+
+.farmaish { padding-bottom: 54px; text-align: center; }
+.farmaish form { display: grid; gap: 8px; max-width: 500px; margin: 0 auto 10px; text-align: left; background: #f1d99a; color: var(--ink); padding: 20px; border-radius: 4px; rotate: -.8deg; box-shadow: 0 14px 24px rgba(0,0,0,.35); }
+.farmaish label { font-weight: 700; }
+textarea { width: 100%; background: #fff9e6; border: 2px solid var(--ink); border-radius: 3px; padding: 8px 10px; resize: vertical; }
+.farmaish form button { justify-self: center; background: var(--red); color: #fff; border: 0; border-radius: 30px; padding: 6px 30px; font-weight: 700; }
+#sent { font-size: .9rem; overflow-wrap: anywhere; }
+.links { margin-top: 12px; font-weight: 700; }
+
+@media (max-width: 860px) {
+  main { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .radio { border-radius: 90px 90px 14px 14px; padding: 18px 12px 14px; }
+  .grille { height: 112px; border-radius: 70px 70px 8px 8px; }
+  .eye { top: 10px; width: 44px; height: 44px; }
+  .badge { bottom: 8px; font-size: 1.1rem; }
+  .dial { padding: 0 4px; }
+  #tune { inset: 0 4px; width: calc(100% - 8px); }
+  /* too narrow for names on the glass: the buttons below carry them */
+  .marks span { font-size: 0; top: 46px !important; }
+  .marks small { font-size: .65rem; }
+  .keys { grid-template-columns: repeat(3, 1fr); row-gap: 9px; }
+  .programme { min-height: 420px; padding: 22px 20px; scroll-margin-top: 10px; }
+  #schedule li { grid-template-columns: 1fr; gap: 2px; }
+}
