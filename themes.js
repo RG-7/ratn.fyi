@@ -6,7 +6,8 @@
     { id: "railway", name: "Railway" },
     { id: "cricket", name: "Cricket" },
     { id: "terminal", name: "Terminal" },
-    { id: "newspaper", name: "Newspaper" }
+    { id: "newspaper", name: "Newspaper" },
+    { id: "mithila", name: "Mithila" }
   ];
 
   // Changes at midnight in India, whoever is visiting.
