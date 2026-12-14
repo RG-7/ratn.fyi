@@ -20,7 +20,8 @@
     { id: "stars", name: "Night sky" },
     { id: "post", name: "Post office" },
     { id: "carrom", name: "Carrom board" },
-    { id: "madhubani-train", name: "Madhubani train" }
+    { id: "madhubani-train", name: "Madhubani train" },
+    { id: "studio", name: "Photo studio" }
   ];
 
   // Changes at midnight in India, whoever is visiting.
