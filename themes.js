@@ -19,7 +19,8 @@
     { id: "radio", name: "Old radio" },
     { id: "stars", name: "Night sky" },
     { id: "post", name: "Post office" },
-    { id: "carrom", name: "Carrom board" }
+    { id: "carrom", name: "Carrom board" },
+    { id: "madhubani-train", name: "Madhubani train" }
   ];
 
   // Changes at midnight in India, whoever is visiting.

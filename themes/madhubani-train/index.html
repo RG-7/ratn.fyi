@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ratn Govindam — the painted train</title>
+  <meta name="description" content="Ratn Govindam, software engineer from Samastipur, on a train painted in the style of Madhubani art.">
+  <link rel="canonical" href="https://ratn.fyi">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Amita:wght@700&family=Hind:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <p lang="hi">समस्तीपुर से</p>
+    <h1>Ratn Govindam</h1>
+    <p>Software engineer from Samastipur. Pull the train along and stop at any coach.</p>
+  </header>
+
+  <main>
+    <div class="scroll-paper">
+      <div class="sky" aria-hidden="true" id="sky"></div>
+      <div class="track" id="train" tabindex="0" role="group" aria-label="Painted train. Left and right arrow keys move between coaches."></div>
+      <div class="river" aria-hidden="true" id="river"></div>
+    </div>
+
+    <div class="drive">
+      <button type="button" id="back">← Back</button>
+      <p id="where"></p>
+      <button type="button" id="next">Next coach →</button>
+    </div>
+
+    <article class="story" id="story" aria-live="polite"></article>
+
+    <section aria-labelledby="h-stations">
+      <h2 id="h-stations">Stations passed</h2>
+      <ol id="stations"></ol>
+    </section>
+  </main>
+
+  <footer><a href="https://github.com/RG-7" target="_blank" rel="noreferrer">GitHub</a> · <a href="https://www.linkedin.com/in/ratn/" target="_blank" rel="noreferrer">LinkedIn</a><br><small>Drawn in code, after the Madhubani paintings of Mithila.</small></footer>
+
+  <script src="../../content.js"></script>
+  <script src="app.js"></script>
+  <script src="../../themes.js"></script>
+</body>
+</html>
