@@ -21,7 +21,8 @@
     { id: "post", name: "Post office" },
     { id: "carrom", name: "Carrom board" },
     { id: "madhubani-train", name: "Madhubani train" },
-    { id: "studio", name: "Photo studio" }
+    { id: "studio", name: "Photo studio" },
+    { id: "puppet", name: "Puppet show" }
   ];
 
   // Changes at midnight in India, whoever is visiting.
