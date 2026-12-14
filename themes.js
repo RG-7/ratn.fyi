@@ -5,7 +5,8 @@
     { id: "notice-board", name: "Notice board" },
     { id: "railway", name: "Railway" },
     { id: "cricket", name: "Cricket" },
-    { id: "terminal", name: "Terminal" }
+    { id: "terminal", name: "Terminal" },
+    { id: "newspaper", name: "Newspaper" }
   ];
 
   // Changes at midnight in India, whoever is visiting.
