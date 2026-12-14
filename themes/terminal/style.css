@@ -1,0 +1,69 @@
+/* Continuous green-bar paper coming out of a printing terminal. */
+:root {
+  --desk: #6f675a;
+  --paper: #fbfaf3;
+  --bar: #e2eedd;
+  --ink: #22263a;
+  --red: #a72f22;
+  --case: #d9d0bc;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+  --dots: "Doto", "IBM Plex Mono", monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--desk); color: var(--ink); font: 16px/28px var(--mono); padding-bottom: 150px; }
+a { color: inherit; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+
+.paper { position: relative; width: min(860px, 100% - 24px); min-height: calc(100vh - 150px); margin-inline: auto; padding: 28px 70px 40px;
+  background: var(--paper) repeating-linear-gradient(var(--bar) 0 56px, transparent 56px 112px); box-shadow: 0 0 30px rgba(0,0,0,.4); }
+/* sprocket holes and the tear lines beside them */
+.paper::before, .paper::after { content: ""; position: absolute; top: 0; bottom: 0; width: 36px;
+  background: radial-gradient(circle, var(--desk) 0 7px, transparent 7.5px) center / 36px 28px; }
+.paper::before { left: 0; border-right: 2px dashed #b9b4a4; }
+.paper::after { right: 0; border-left: 2px dashed #b9b4a4; }
+
+h1 { font: 900 clamp(2.2rem, 8vw, 4.6rem)/1.1 var(--dots); letter-spacing: -.01em; }
+.sub { border-bottom: 2px dashed var(--ink); padding-bottom: 12px; }
+.sub [lang="hi"] { font-family: "Noto Sans Devanagari", sans-serif; }
+
+.block { padding-top: 22px; scroll-margin-top: 10px; }
+.block > * { max-width: 68ch; animation: strike .12s steps(2) both; white-space: pre-wrap; overflow-wrap: anywhere; }
+@keyframes strike { from { opacity: 0; transform: translateX(-6px); } }
+.echo { font-weight: 600; color: var(--red); }
+.big { font: 900 1.7rem/36px var(--dots); text-transform: uppercase; }
+.red { color: var(--red); }
+.faint { opacity: .7; }
+.indent { padding-left: 2ch; }
+.note { margin-left: 2ch; }
+.figure { font: 900 3rem/56px var(--dots); color: var(--red); }
+.portrait { display: block; width: min(304px, 100%); height: auto; }
+.run { background: none; border: 0; padding: 0; text-align: left; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
+.run:hover { background: var(--ink); color: var(--paper); }
+
+.machine { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; background: var(--case); border-top: 6px solid #2b2824; box-shadow: 0 -10px 20px rgba(0,0,0,.35); padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); }
+.keys, form { width: min(860px, 100%); margin-inline: auto; display: flex; gap: 10px; }
+.keys { overflow-x: auto; padding: 2px 2px 8px; }
+.keys .run { flex: none; background: #f6f1e4; border: 1px solid #2b2824; border-radius: 5px; box-shadow: 0 4px 0 #2b2824; padding: 2px 14px; text-decoration: none; }
+.keys .run:active { translate: 0 3px; box-shadow: 0 1px 0 #2b2824; }
+.keys .run:hover { background: #fff; color: var(--ink); }
+form { align-items: center; background: #2b2824; color: #f6f1e4; border-radius: 6px; padding: 6px 6px 6px 14px; }
+form label { font-weight: 600; white-space: nowrap; }
+input { flex: 1; min-width: 0; background: none; border: 0; outline: 0; caret-color: #ffb347; font-size: 16px; }
+input::placeholder { color: #a39c8d; }
+form:focus-within { box-shadow: 0 0 0 3px var(--red); }
+form button { background: var(--red); color: #fff; border: 0; border-radius: 4px; padding: 4px 18px; font-weight: 600; }
+
+@media (max-width: 600px) {
+  body { font-size: 14px; line-height: 28px; }
+  .paper { width: 100%; padding-inline: 34px; }
+  .paper::before, .paper::after { width: 24px; background-size: 24px 28px; background-image: radial-gradient(circle, var(--desk) 0 5px, transparent 5.5px); }
+  .figure { font-size: 2.4rem; }
+  .machine { padding-inline: 10px; }
+  .note { display: block; margin-left: 3ch; }
+  .keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .keys .run { text-align: center; }
+  body { padding-bottom: 190px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

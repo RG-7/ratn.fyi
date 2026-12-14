@@ -4,7 +4,8 @@
   const THEMES = [
     { id: "notice-board", name: "Notice board" },
     { id: "railway", name: "Railway" },
-    { id: "cricket", name: "Cricket" }
+    { id: "cricket", name: "Cricket" },
+    { id: "terminal", name: "Terminal" }
   ];
 
   // Changes at midnight in India, whoever is visiting.
