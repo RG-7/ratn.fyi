@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ratn Govindam — monsoon window</title>
+  <meta name="description" content="Ratn Govindam, software engineer from Samastipur, seen through a rainy window.">
+  <link rel="canonical" href="https://ratn.fyi">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Hind:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <img src="../../me.jpg" alt="Ratn Govindam" width="1024" height="929">
+    <div>
+      <h1>Ratn Govindam</h1>
+      <p>Software engineer from Samastipur. It's raining; come to the window.</p>
+    </div>
+  </header>
+
+  <main>
+    <div class="window">
+      <div class="glass" id="glass">
+        <svg class="outside" viewBox="0 0 1000 625" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <g fill="#3f5a66"><path d="M0 330h90v-60h110v90h80v-130h130v110h60v-50h120v-70h100v140h90v-100h120v70h100v345H0Z"/></g>
+          <g fill="#27414a"><path d="M0 410l60-60h80l60 60v215H0ZM780 400l70-70h90l60 50v245H780Z"/><rect x="40" y="420" width="44" height="56" fill="#e6b85c"/><rect x="870" y="410" width="48" height="60" fill="#e6b85c"/></g>
+          <g fill="#1e4a3a"><circle cx="270" cy="330" r="62"/><circle cx="320" cy="360" r="48"/><circle cx="220" cy="370" r="44"/><rect x="262" y="370" width="16" height="80"/></g>
+          <path d="M0 436q250-18 500 0t500 0V625H0Z" fill="#5f8290"/>
+          <g fill="none" stroke="#a9c6cc" stroke-width="3" opacity=".55"><path d="M60 480q40-10 80 0M420 470q40-10 80 0M760 500q40-10 80 0M200 590q40-10 80 0M620 600q40-10 80 0M880 570q30-8 60 0"/></g>
+        </svg>
+        <div class="bars" aria-hidden="true"></div>
+        <canvas id="rain" aria-hidden="true"></canvas>
+        <canvas id="fog" aria-hidden="true"></canvas>
+        <div id="boats"></div>
+      </div>
+    </div>
+    <div class="sill">
+      <p>Wipe the glass. Tap a paper boat.</p>
+      <button type="button" id="clear">Wipe it all</button>
+    </div>
+
+    <article class="note" id="note-card" aria-live="polite"></article>
+
+    <section aria-labelledby="h-rains">
+      <h2 id="h-rains">Four monsoons, four places</h2>
+      <ol id="rains"></ol>
+    </section>
+
+    <section class="send" aria-labelledby="h-send">
+      <h2 id="h-send">Float a boat to me</h2>
+      <form id="form">
+        <label for="note">Write on the paper before you fold it</label>
+        <textarea id="note" rows="4" required placeholder="Hello Ratn,"></textarea>
+        <button type="submit">Set it on the water</button>
+      </form>
+      <p id="sent" aria-live="polite">It opens in your email app, addressed to rg.ratn@gmail.com.</p>
+      <p class="links"><a href="https://github.com/RG-7" target="_blank" rel="noreferrer">GitHub</a> · <a href="https://www.linkedin.com/in/ratn/" target="_blank" rel="noreferrer">LinkedIn</a></p>
+    </section>
+  </main>
+
+  <script src="../../content.js"></script>
+  <script src="app.js"></script>
+  <script src="../../themes.js"></script>
+</body>
+</html>

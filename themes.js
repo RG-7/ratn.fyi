@@ -23,7 +23,8 @@
     { id: "madhubani-train", name: "Madhubani train" },
     { id: "studio", name: "Photo studio" },
     { id: "puppet", name: "Puppet show" },
-    { id: "map", name: "Vintage map" }
+    { id: "map", name: "Vintage map" },
+    { id: "monsoon", name: "Monsoon window" }
   ];
 
   // Changes at midnight in India, whoever is visiting.
