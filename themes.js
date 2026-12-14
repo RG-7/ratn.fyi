@@ -9,7 +9,8 @@
     { id: "newspaper", name: "Newspaper" },
     { id: "mithila", name: "Mithila" },
     { id: "board-game", name: "Snakes and ladders" },
-    { id: "stamps", name: "Postage stamps" }
+    { id: "stamps", name: "Postage stamps" },
+    { id: "cinema", name: "Cinema poster" }
   ];
 
   // Changes at midnight in India, whoever is visiting.

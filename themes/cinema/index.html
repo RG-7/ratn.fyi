@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>समस्तीपुर से — starring Ratn Govindam</title>
+  <meta name="description" content="Ratn Govindam, software engineer from Samastipur, as a hand-painted film poster. Play a reel to see what they have built.">
+  <link rel="canonical" href="https://ratn.fyi">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Alfa+Slab+One&family=Mukta:wght@400;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header class="hoarding">
+      <div class="bulbs" aria-hidden="true"></div>
+      <div class="portrait"><canvas id="paint" width="520" height="620" role="img" aria-label="Painted portrait of Ratn Govindam, smiling, in a suit"></canvas></div>
+      <div class="title">
+        <p class="presents">ratn.fyi presents</p>
+        <h1 lang="hi">समस्तीपुर <span>से</span></h1>
+        <p class="english">FROM SAMASTIPUR</p>
+        <p class="starring">starring <strong>RATN GOVINDAM</strong> <span lang="hi">रत्न गोविन्दम</span></p>
+        <p class="tagline">8,000+ people. One timetable. Not one clash.</p>
+        <p class="burst">NOW<br>SHOWING</p>
+      </div>
+    </header>
+
+    <section aria-labelledby="h-reels">
+      <h2 id="h-reels">Coming attractions <small>tap a card to play its reel</small></h2>
+      <ul class="cards" id="cards"></ul>
+    </section>
+
+    <section aria-labelledby="h-flash">
+      <h2 id="h-flash">Flashback <small>the story before the interval</small></h2>
+      <ol class="strip" id="strip"></ol>
+    </section>
+
+    <section class="credits" aria-labelledby="h-credits">
+      <h2 id="h-credits">Cast and crew</h2>
+      <dl>
+        <dt>Screenplay</dt><dd>Java · Go · Python</dd>
+        <dt>Direction</dt><dd>Spring Boot · Flutter</dd>
+        <dt>Music</dt><dd>Kafka</dd>
+        <dt>Sets</dt><dd>PostgreSQL · Redis</dd>
+        <dt>Stunts</dt><dd>Playwright</dd>
+      </dl>
+    </section>
+
+    <section class="window" aria-labelledby="h-book">
+      <h2 id="h-book">Box office</h2>
+      <p>The sequel is still being written. Want a part in it?</p>
+      <a class="ticket" href="mailto:rg.ratn@gmail.com"><span>ADMIT ONE</span><b>Email me</b><span>rg.ratn@gmail.com</span></a>
+      <p class="links"><a href="https://github.com/RG-7" target="_blank" rel="noreferrer">GitHub</a> · <a href="https://www.linkedin.com/in/ratn/" target="_blank" rel="noreferrer">LinkedIn</a></p>
+    </section>
+  </main>
+
+  <dialog id="screen" aria-labelledby="scene-title">
+    <div class="count" id="count" aria-hidden="true">3</div>
+    <article id="scene"></article>
+    <form method="dialog"><button autofocus>lights on</button></form>
+  </dialog>
+
+  <script src="../../content.js"></script>
+  <script src="app.js"></script>
+  <script src="../../themes.js"></script>
+</body>
+</html>
