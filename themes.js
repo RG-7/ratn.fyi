@@ -29,7 +29,8 @@
     { id: "toys", name: "Toy shop" },
     { id: "flowers", name: "Flower market" },
     { id: "fair", name: "Village fair" },
-    { id: "bookshop", name: "Bookshop" }
+    { id: "bookshop", name: "Bookshop" },
+    { id: "music", name: "Music studio" }
   ];
 
   // Changes at midnight in India, whoever is visiting.
