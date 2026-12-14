@@ -1,0 +1,75 @@
+/* A fair at dusk: bunting, bulbs and striped stalls. */
+:root {
+  --night: #1b1148;
+  --cream: #fff3dc;
+  --ink: #241245;
+  --gold: #ffb627;
+  --pink: #ff4f6d;
+  --head: "Shrikhand", Georgia, serif;
+  --body: "Hind", system-ui, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: linear-gradient(#140c3a, #43206a 40%, #a04a72 75%, #d9765a) fixed, var(--night); color: var(--cream); font: 17px/1.55 var(--body); overflow-x: hidden; }
+a { color: inherit; }
+button, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+.bunting { height: 34px; background:
+    conic-gradient(from 150deg at 50% 100%, #ff4f6d 60deg, transparent 0) 0 0 / 40px 30px,
+    linear-gradient(var(--cream), var(--cream)) 0 0 / 100% 3px no-repeat;
+  background-repeat: repeat-x, no-repeat; }
+header { text-align: center; padding: 6px 16px 18px; }
+header [lang="hi"] { font: 700 1.7rem/1.45 "Amita", var(--body); color: var(--gold); }
+h1 { font: 400 clamp(2.4rem, 7vw, 4.2rem)/1.2 var(--head); text-shadow: 4px 4px 0 var(--pink); }
+
+main { width: min(1080px, 100% - 20px); margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 30px; align-items: center; }
+#wheel { display: block; width: 100%; max-width: 500px; margin: 0 auto; overflow: visible; touch-action: pan-y; cursor: grab; user-select: none; }
+.bulb { fill: #ffe680; animation: blink 1.2s steps(1) infinite; }
+.b1 { animation-delay: -.4s; }
+.b2 { animation-delay: -.8s; }
+@keyframes blink { 33% { fill: #ff8fa3; } 66% { fill: #7ff0dc; } }
+.cabin { cursor: pointer; }
+.cabin.here { filter: drop-shadow(0 0 12px #ffe680); }
+.plate { text-anchor: middle; font: 700 13px var(--body); fill: var(--ink); }
+
+.tickets { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 8px; }
+.tickets button { background: rgba(20,12,58,.55); border: 2px solid var(--c, var(--cream)); border-radius: 30px; padding: 2px 16px; font-weight: 700; }
+.tickets button[aria-pressed="true"] { background: var(--c); color: var(--ink); }
+.tickets .spin { flex-basis: 100%; max-width: 260px; background: var(--gold); border: 0; color: var(--ink); font: 400 1.2rem var(--head); padding: 6px; box-shadow: 0 5px 0 #a86f00; }
+
+/* the card is a torn fair ticket */
+.ticket { background: var(--cream); color: var(--ink); border-radius: 14px; border-top: 16px solid var(--c); padding: 24px 30px; min-height: 340px; scroll-margin: 10px; box-shadow: 0 20px 30px rgba(10,5,35,.45);
+  -webkit-mask: radial-gradient(circle 14px at 0 50%, transparent 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 14px at 100% 50%, transparent 98%, #000) right / 51% 100% no-repeat; mask: radial-gradient(circle 14px at 0 50%, transparent 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 14px at 100% 50%, transparent 98%, #000) right / 51% 100% no-repeat; }
+.ticket img { width: 108px; height: 108px; object-fit: cover; object-position: 50% 20%; border-radius: 50%; border: 5px solid var(--c); margin-bottom: 8px; }
+.tools { font-weight: 700; font-size: .93rem; color: #7a3b78; }
+.ticket h2 { font: 400 2rem/1.3 var(--head); margin-bottom: 8px; }
+.figure b { font: 400 3rem/1.3 var(--head); color: #c4264a; margin-right: 8px; }
+.next { margin-top: 16px; background: var(--ink); color: var(--cream); border: 0; border-radius: 30px; padding: 6px 24px; font-weight: 700; }
+
+section { width: min(1040px, 100% - 24px); margin: 60px auto 0; text-align: center; }
+section h2 { font: 400 2rem/1.4 var(--head); }
+#stalls { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 20px; }
+#stalls li { background: var(--cream); color: var(--ink); padding: 52px 14px 20px; border-radius: 6px; position: relative; }
+/* striped tent roof */
+#stalls li::before { content: ""; position: absolute; inset: 0 -6px auto; height: 38px; background: repeating-linear-gradient(90deg, var(--pink) 0 18px, #fff 18px 36px); border-radius: 30px 30px 14px 14px / 30px 30px 10px 10px; }
+#stalls li:nth-child(even)::before { background: repeating-linear-gradient(90deg, #27c4a8 0 18px, #fff 18px 36px); }
+#stalls h3 { font: 400 1.3rem/1.4 var(--head); }
+.when { font-weight: 700; font-size: .9rem; color: #c4264a; }
+#stalls p:last-child { font-size: .93rem; line-height: 1.45; }
+.announce { max-width: 500px; padding-bottom: 56px; color: var(--cream); }
+#form { display: grid; gap: 8px; margin: 14px 0 10px; text-align: left; background: rgba(20,12,58,.75); border-radius: 14px; padding: 18px; }
+#form label { font-weight: 700; }
+textarea { width: 100%; background: var(--cream); color: var(--ink); border: 0; border-radius: 8px; padding: 10px 12px; resize: vertical; }
+#form button { justify-self: center; background: var(--pink); color: var(--ink); border: 0; border-radius: 30px; padding: 7px 34px; font-weight: 700; }
+#sent { font-size: .9rem; overflow-wrap: anywhere; }
+.links { margin-top: 12px; font-weight: 700; }
+
+@media (max-width: 860px) {
+  main { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .plate { font-size: 16px; }
+  .tickets button { font-size: .9rem; padding: 2px 12px; }
+  .ticket { min-height: 0; padding: 20px 26px; }
+  #stalls { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }

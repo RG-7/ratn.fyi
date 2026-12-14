@@ -27,7 +27,8 @@
     { id: "monsoon", name: "Monsoon window" },
     { id: "arcade", name: "Arcade machine" },
     { id: "toys", name: "Toy shop" },
-    { id: "flowers", name: "Flower market" }
+    { id: "flowers", name: "Flower market" },
+    { id: "fair", name: "Village fair" }
   ];
 
   // Changes at midnight in India, whoever is visiting.
