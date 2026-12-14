@@ -18,7 +18,8 @@
     { id: "truck", name: "Truck art" },
     { id: "radio", name: "Old radio" },
     { id: "stars", name: "Night sky" },
-    { id: "post", name: "Post office" }
+    { id: "post", name: "Post office" },
+    { id: "carrom", name: "Carrom board" }
   ];
 
   // Changes at midnight in India, whoever is visiting.
