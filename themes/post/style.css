@@ -1,0 +1,93 @@
+/* A small town post office: ochre walls, a teak sorting rack, a red letter box. */
+:root {
+  --wall: #e8b84b;
+  --green: #1f5c4a;
+  --red: #b8271f;
+  --teak: #7a4520;
+  --paper: #fdf8e8;
+  --ink: #23180f;
+  --blue: #1d3b8b;
+  --head: "Arbutus Slab", Georgia, serif;
+  --hand: "Kalam", cursive;
+  --type: "Special Elite", "Courier New", monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: linear-gradient(var(--wall) 0 100%) var(--wall); color: var(--ink); font: 17px/1.55 var(--head); overflow-x: hidden; }
+a { color: inherit; }
+button, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+
+header { text-align: center; padding: 0 16px 24px; }
+.sign { display: inline-block; background: var(--green); color: var(--paper); border: 4px solid var(--paper); border-top: 0; border-radius: 0 0 12px 12px; padding: 8px 34px 8px; font-size: 1.2rem; letter-spacing: .12em; text-transform: uppercase; }
+.sign span { font: 700 1.4rem var(--hand); letter-spacing: 0; margin-right: 10px; }
+h1 { font: 400 clamp(2.2rem, 6vw, 3.8rem)/1.25 var(--head); margin-top: 12px; }
+
+.room { width: min(1140px, 100% - 24px); margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 30px; align-items: start; }
+.rack { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 14px; background: var(--teak); border-radius: 8px; border: 4px solid #4d2a11; box-shadow: 0 18px 28px rgba(70,40,0,.35); }
+.hole { min-width: 0; height: 170px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 10px; padding: 8px; border: 0; border-radius: 3px; background: linear-gradient(#2a1507, #4a260f); box-shadow: inset 0 10px 14px rgba(0,0,0,.6); }
+.envelope { position: relative; display: block; width: 100%; max-width: 136px; aspect-ratio: 1.55; background: var(--paper); border-radius: 2px; rotate: -3deg; transition: translate .2s, opacity .2s; box-shadow: 0 4px 8px rgba(0,0,0,.45); border: 4px solid transparent;
+  border-image: repeating-linear-gradient(135deg, var(--red) 0 6px, var(--paper) 6px 10px, var(--blue) 10px 16px, var(--paper) 16px 20px) 4; }
+.hole:nth-child(even) .envelope { rotate: 3deg; }
+.hole:hover .envelope { translate: 0 -8px; }
+.to { position: absolute; left: 10px; bottom: 6px; font: 400 .95rem var(--hand); }
+.stamp { position: absolute; right: 6px; top: 5px; width: 24px; height: 28px; display: grid; place-items: center; background: var(--green); color: var(--paper); font-size: .85rem; outline: 2px dotted var(--paper); }
+.label { width: 100%; background: linear-gradient(#f4dda0, #c9a24f); border-radius: 3px; font-size: .85rem; line-height: 1.5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.read .envelope { opacity: .45; }
+.hole[aria-pressed="true"] .envelope { opacity: .15; }
+.hole[aria-pressed="true"] .label { background: var(--red); color: var(--paper); }
+
+.table { scroll-margin-top: 10px; min-height: 360px; }
+.empty { border: 3px dashed rgba(35,24,15,.4); border-radius: 8px; padding: 150px 20px; text-align: center; }
+/* the envelope's flap, thrown back */
+.opened { height: 76px; margin: 0 14px; background: #efe4c4; clip-path: polygon(50% 0, 100% 100%, 0 100%); animation: flap .35s ease-out; transform-origin: bottom; }
+@keyframes flap { from { transform: scaleY(-.3); } }
+.paper { position: relative; background: var(--paper) repeating-linear-gradient(transparent 0 31px, rgba(29,59,139,.18) 31px 32px); padding: 22px 30px 26px; font: 400 1.1rem/32px var(--hand); box-shadow: 0 18px 28px rgba(70,40,0,.3); animation: unfold .55s .15s cubic-bezier(.2,1,.3,1) both; transform-origin: top; }
+@keyframes unfold { from { transform: scaleY(.15); opacity: 0; } }
+.paper img { float: right; width: 112px; height: 128px; object-fit: cover; object-position: 50% 20%; margin: 0 0 8px 16px; border: 5px solid #fff; rotate: 3deg; box-shadow: 0 3px 8px rgba(0,0,0,.3); }
+.ref { color: var(--red); font-weight: 700; }
+.paper h2 { font: 400 1.6rem/32px var(--head); color: var(--blue); margin-bottom: 32px; text-align: left; }
+.figure b { font-size: 2.3rem; line-height: 64px; color: var(--red); margin-right: 6px; }
+.sign-off { margin-top: 32px; font-weight: 700; color: var(--blue); }
+.next { margin-top: 16px; background: var(--green); color: var(--paper); border: 0; border-radius: 4px; padding: 4px 20px; font: 400 1rem/1.8 var(--head); }
+
+section h2 { font: 400 2rem/1.4 var(--head); text-align: center; }
+h2 [lang="hi"] { font: 700 2rem var(--hand); margin-right: 8px; color: var(--red); }
+.telegram { width: min(720px, 100% - 24px); margin: 56px auto 0; background: #f2d99b; border: 3px double var(--ink); padding: 22px 24px; box-shadow: 0 14px 24px rgba(70,40,0,.3); rotate: -.6deg; }
+.head { font-family: var(--type); text-align: center; border-bottom: 2px dashed var(--ink); padding-bottom: 8px; text-transform: uppercase; }
+#wire { list-style: none; font-family: var(--type); text-transform: uppercase; }
+#wire li { padding: 12px 0; border-bottom: 2px dashed rgba(35,24,15,.45); }
+#wire li:last-child { border: 0; padding-bottom: 0; }
+#wire b { margin-right: 12px; font-weight: 400; font-size: 1.25rem; }
+#wire span { white-space: nowrap; color: var(--red); }
+
+.post { width: min(820px, 100% - 24px); margin: 56px auto 0; padding-bottom: 54px; text-align: center; }
+.desk { display: grid; grid-template-columns: minmax(0, 1fr) 190px; gap: 30px; align-items: end; margin: 16px 0 12px; text-align: left; }
+#form { display: grid; gap: 8px; background: var(--paper); border-radius: 4px; padding: 20px; box-shadow: 0 14px 24px rgba(70,40,0,.3); }
+.posting { animation: post .8s cubic-bezier(.5,0,.9,.6) forwards; }
+@keyframes post { to { transform: translate(60%, -30%) scale(.05) rotate(8deg); opacity: 0; } }
+textarea { width: 100%; border: 0; background: repeating-linear-gradient(transparent 0 31px, rgba(29,59,139,.3) 31px 32px); font: 400 1.1rem/32px var(--hand); resize: vertical; }
+#form button { justify-self: start; background: var(--red); color: var(--paper); border: 0; border-radius: 4px; padding: 6px 24px; }
+/* a round-topped red pillar box */
+.box { position: relative; height: 290px; background: linear-gradient(90deg, #7d130d, #d23a2f 35%, #b8271f 65%, #6f0f0a); border-radius: 95px 95px 6px 6px; border-bottom: 34px solid #1c1c1c; }
+.box::before { content: ""; position: absolute; left: -10px; right: -10px; top: 66px; height: 16px; border-radius: 8px; background: #8f1a13; }
+.slot { position: absolute; left: 34px; right: 34px; top: 106px; height: 14px; border-radius: 8px; background: #1b0503; box-shadow: 0 0 0 5px #8f1a13; }
+.plate { position: absolute; left: 30px; right: 30px; top: 150px; background: var(--paper); border-radius: 4px; text-align: center; font: 700 1.15rem/2 var(--hand); }
+#sent { font-size: .9rem; overflow-wrap: anywhere; }
+.links { margin-top: 12px; }
+
+@media (max-width: 860px) {
+  .room { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .rack { gap: 6px; padding: 8px; }
+  .hole { height: 122px; gap: 8px; padding: 6px; }
+  .to { font-size: .75rem; left: 5px; bottom: 2px; }
+  .stamp { width: 17px; height: 20px; font-size: .65rem; top: 3px; right: 3px; }
+  .label { font-size: .7rem; }
+  .table { min-height: 0; }
+  .empty { padding: 36px 16px; }
+  .paper { padding: 22px 18px; }
+  .paper img { width: 86px; height: 100px; }
+  .desk { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .box { width: 150px; height: 240px; margin: 0 auto; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

@@ -17,7 +17,8 @@
     { id: "library", name: "Library cards" },
     { id: "truck", name: "Truck art" },
     { id: "radio", name: "Old radio" },
-    { id: "stars", name: "Night sky" }
+    { id: "stars", name: "Night sky" },
+    { id: "post", name: "Post office" }
   ];
 
   // Changes at midnight in India, whoever is visiting.
