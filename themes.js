@@ -28,7 +28,8 @@
     { id: "arcade", name: "Arcade machine" },
     { id: "toys", name: "Toy shop" },
     { id: "flowers", name: "Flower market" },
-    { id: "fair", name: "Village fair" }
+    { id: "fair", name: "Village fair" },
+    { id: "bookshop", name: "Bookshop" }
   ];
 
   // Changes at midnight in India, whoever is visiting.
