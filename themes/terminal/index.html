@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ratn Govindam — terminal</title>
+  <meta name="description" content="Ratn Govindam, software engineer from Samastipur, Bihar. Type a command and the terminal prints the answer.">
+  <link rel="canonical" href="https://ratn.fyi">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:wght@800;900&family=IBM+Plex+Mono:wght@400;600&family=Noto+Sans+Devanagari:wght@600&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="paper">
+    <h1>RATN GOVINDAM</h1>
+    <p class="sub"><span lang="hi">रत्न गोविन्दम</span> · software engineer · Samastipur</p>
+    <div id="log" role="log" aria-label="Printed output"></div>
+    <noscript><p>Write to me at <a href="mailto:rg.ratn@gmail.com">rg.ratn@gmail.com</a>, or see <a href="https://github.com/RG-7">my GitHub</a>.</p></noscript>
+  </main>
+
+  <div class="machine">
+    <div class="keys" id="keys" aria-label="Ready-made commands"></div>
+    <form id="form" autocomplete="off">
+      <label for="cmd">ratn.fyi&gt;</label>
+      <input id="cmd" type="text" placeholder="type help" autocapitalize="none" spellcheck="false" enterkeyhint="send">
+      <button type="submit">Print</button>
+    </form>
+  </div>
+
+  <script src="../../content.js"></script>
+  <script src="app.js"></script>
+  <script src="../../themes.js"></script>
+</body>
+</html>

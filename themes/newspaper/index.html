@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ratn Samachar — the Ratn Govindam edition</title>
+  <meta name="description" content="Ratn Govindam, software engineer from Samastipur, told as a front page, with a crossword.">
+  <link rel="canonical" href="https://ratn.fyi">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Rozha+One&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="sheet">
+    <header>
+      <div class="ears">
+        <p>One reader at a time.<br>Price: one hello.</p>
+        <h1><span class="masthead">The Ratn Samachar</span><span class="hindi" lang="hi">रत्न समाचार</span></h1>
+        <p>A personal paper<br>about one engineer.</p>
+      </div>
+      <p class="dateline"><span>SAMASTIPUR, BIHAR</span><span id="date">TODAY'S EDITION</span><span>ratn.fyi</span></p>
+    </header>
+
+    <main>
+      <article class="lead">
+        <h2>Software engineer from Samastipur untangles timetable for 8,000+</h2>
+        <p class="deck">Courses, faculty, rooms and time slots, without a single clash. About ₹20 lakh in institutional funding followed.</p>
+        <figure>
+          <div class="halftone"><img src="../../me.jpg" alt="Ratn Govindam, smiling, in a navy suit" width="1024" height="929"></div>
+          <figcaption>Ratn Govindam, now an Associate Software Developer at Walker Digital Table Systems.</figcaption>
+        </figure>
+        <div class="columns">
+          <p>Academic scheduling is a puzzle with real people inside it. The <b>Timetable Management System</b>, written with Go, Flutter and PostgreSQL, handles timetable generation, teaching loads, role-based access, live changes, notifications and night permission requests.</p>
+          <p>These days the work is Java, Spring Boot and Kafka. In one effort at Walker Digital, operations that took 3–5 seconds were brought under 1 second.</p>
+        </div>
+      </article>
+
+      <section class="stories" aria-label="More stories">
+        <article>
+          <h3>Machines now check the work of machines</h3>
+          <p>AI agents take a test case and product knowledge, run the real application in a browser and judge the result. The work spans <b>14,000+ test cases</b>. <i>Python, Playwright, pgvector.</i></p>
+        </article>
+        <article>
+          <h3>250+ soldiers try app that spots banned apps</h3>
+          <p>Built for the Indian Army, it identifies banned applications on a device, in a setting where practical usability mattered a great deal.</p>
+        </article>
+        <article>
+          <h3>Shopkeepers deserve their own forms, developer says</h3>
+          <p><b>Invory</b>, still being built, adapts to each business. A medical supplier tracks expiry dates; an electrical distributor tracks wire sizes. <i>Go, PostgreSQL, Redis.</i></p>
+        </article>
+        <article>
+          <h3>Assistant learns to read a whole project</h3>
+          <p>A personal experiment: it inspects files, uses the terminal and investigates errors, with controlled execution. <i>Java, Spring Boot, local language models.</i></p>
+        </article>
+      </section>
+
+      <aside class="past" aria-labelledby="h-past">
+        <h2 id="h-past">From the archives</h2>
+        <dl>
+          <dt>2020 – 2023</dt><dd>Diploma in Computer Science at Sant Longowal Institute of Engineering and Technology.</dd>
+          <dt>2023 – 2026</dt><dd>B.Tech in Computer Science at Thapar Institute, Patiala. CGPA 7.45.</dd>
+          <dt>Along the way</dt><dd>Cyber security intern at Defronix. Freelance Flutter developer at RAPSAPP.</dd>
+          <dt>July 2026 –</dt><dd>Associate Software Developer, Walker Digital Table Systems.</dd>
+        </dl>
+      </aside>
+
+      <section class="puzzle" aria-labelledby="h-puzzle">
+        <h2 id="h-puzzle">The Ratn Crossword</h2>
+        <p class="note">Every answer is somewhere on this page.</p>
+        <div class="grid" id="grid"></div>
+        <p class="status" id="status" aria-live="polite">0 of 8 solved</p>
+        <p><button type="button" id="reveal">Show answers</button></p>
+        <div class="clues">
+          <div><h3>Across</h3><ol id="across"></ol></div>
+          <div><h3>Down</h3><ol id="down"></ol></div>
+        </div>
+      </section>
+
+      <section class="classifieds" aria-label="Classifieds">
+        <h2>Classifieds</h2>
+        <div>
+          <p><b>WANTED:</b> interesting problems, good people. Write to <a href="mailto:rg.ratn@gmail.com">rg.ratn@gmail.com</a></p>
+          <p><b>CODE ON VIEW:</b> visit <a href="https://github.com/RG-7" target="_blank" rel="noreferrer">github.com/RG-7</a></p>
+          <p><b>INTRODUCTIONS:</b> find me on <a href="https://www.linkedin.com/in/ratn/" target="_blank" rel="noreferrer">LinkedIn</a></p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="../../themes.js"></script>
+</body>
+</html>

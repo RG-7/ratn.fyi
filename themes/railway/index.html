@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ratn Govindam — from Samastipur</title>
+  <meta name="description" content="Ratn Govindam, software engineer from Samastipur, Bihar. The journey so far, and what's on board.">
+  <link rel="canonical" href="https://ratn.fyi">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700;800&family=Barlow:wght@400;600&family=Courier+Prime:wght@400;700&family=Noto+Sans+Devanagari:wght@600;800&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="platform">
+    <div class="signpost">
+      <h1 class="station">
+        <span lang="hi">रत्न गोविन्दम</span>
+        <span>RATN GOVINDAM</span>
+      </h1>
+      <p class="plate">SOFTWARE ENGINEER · FROM SAMASTIPUR</p>
+    </div>
+    <figure class="window">
+      <img src="../../me.jpg" alt="Ratn Govindam, smiling, in a navy suit" width="1024" height="929">
+      <figcaption>Seat 1 · that's me</figcaption>
+    </figure>
+    <p class="announce">I built a timetable system for <b>8,000+</b> students and faculty. This is the journey so far.</p>
+  </header>
+
+  <main>
+    <section aria-labelledby="h-coach">
+      <h2 class="led" id="h-coach">Coach position <small>what's on board · tap a coach</small></h2>
+      <div class="yard">
+        <div class="rake" id="rake">
+          <div class="engine" aria-hidden="true"><i></i><b>RG 7</b></div>
+        </div>
+      </div>
+      <article class="chart" id="chart" aria-live="polite"></article>
+    </section>
+
+    <section aria-labelledby="h-route">
+      <h2 class="led" id="h-route">Route <small>scroll to travel</small></h2>
+      <div class="route" id="route">
+        <div class="loco" id="loco" aria-hidden="true"><i></i></div>
+        <ol id="stops"></ol>
+      </div>
+    </section>
+
+    <section class="ticket" aria-labelledby="h-ticket">
+      <div class="main-part">
+        <p class="small">RESERVATION TICKET · आरक्षण टिकट</p>
+        <h2 id="h-ticket">YOUR IDEA <span>→</span> RATN</h2>
+        <dl>
+          <div><dt>Class</dt><dd>Work, collaboration or hello</dd></div>
+          <div><dt>Fare</dt><dd>₹0</dd></div>
+          <div><dt>Status</dt><dd>Seat available</dd></div>
+        </dl>
+      </div>
+      <div class="stub">
+        <a class="book" href="mailto:rg.ratn@gmail.com">Book: email me</a>
+        <a href="https://github.com/RG-7" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/ratn/" target="_blank" rel="noreferrer">LinkedIn</a>
+        <p class="small">rg.ratn@gmail.com</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>यात्रा जारी है · the journey continues</footer>
+
+  <script src="../../content.js"></script>
+  <script src="app.js"></script>
+  <script src="../../themes.js"></script>
+</body>
+</html>

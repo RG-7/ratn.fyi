@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ratn Govindam — a painting from Bihar</title>
+  <meta name="description" content="Ratn Govindam, software engineer from Samastipur, Bihar. Paint the tree to see what they have built.">
+  <link rel="canonical" href="https://ratn.fyi">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Eczar:wght@500;700;800&family=Alegreya+Sans:ital,wght@0,400;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="paper">
+    <header>
+      <div class="sun">
+        <svg id="rays" viewBox="-100 -100 200 200" aria-hidden="true"></svg>
+        <img src="../../me.jpg" alt="Ratn Govindam, smiling, in a navy suit" width="1024" height="929">
+      </div>
+      <div>
+        <p class="hindi" lang="hi">रत्न गोविन्दम</p>
+        <h1>Ratn Govindam</h1>
+        <p class="sub">Software engineer from Samastipur, in the land of Mithila painting.</p>
+      </div>
+    </header>
+
+    <main>
+      <section class="work" aria-label="Projects, as a painted tree">
+        <div class="canvas">
+          <svg id="tree" viewBox="0 0 640 700" role="group" aria-label="A tree with five creatures. Each one is a project."></svg>
+        </div>
+        <div class="side">
+          <p class="count" id="count" aria-live="polite">0 of 5 painted</p>
+          <ul id="names"></ul>
+          <article id="story" aria-live="polite">
+            <h2>This tree is waiting for colour</h2>
+            <p>Each creature is something I've built. Tap one to paint it and read its story.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="river" aria-labelledby="h-river">
+        <h2 id="h-river">The river so far</h2>
+        <ol id="stops"></ol>
+      </section>
+
+      <section class="write">
+        <h2>Send word</h2>
+        <a class="send" href="mailto:rg.ratn@gmail.com">rg.ratn@gmail.com</a>
+        <p><a href="https://github.com/RG-7" target="_blank" rel="noreferrer">GitHub</a> · <a href="https://www.linkedin.com/in/ratn/" target="_blank" rel="noreferrer">LinkedIn</a></p>
+      </section>
+    </main>
+  </div>
+
+  <script src="../../content.js"></script>
+  <script src="app.js"></script>
+  <script src="../../themes.js"></script>
+</body>
+</html>

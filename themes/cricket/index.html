@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ratn Govindam — not out</title>
+  <meta name="description" content="Ratn Govindam, software engineer from Samastipur, Bihar. Bowl an over and see what they have built.">
+  <link rel="canonical" href="https://ratn.fyi">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Graduate&family=Oswald:wght@400;600&family=Kalam:wght@400;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="board">
+    <img class="player" src="../../me.jpg" alt="Ratn Govindam, smiling, in a navy suit" width="1024" height="929">
+    <div class="who">
+      <h1>RATN GOVINDAM</h1>
+      <p><span lang="hi">रत्न गोविन्दम</span> · SOFTWARE ENGINEER · SAMASTIPUR</p>
+    </div>
+    <dl class="score">
+      <div><dt>Runs</dt><dd id="runs">0</dd></div>
+      <div><dt>Balls</dt><dd id="balls">0</dd></div>
+      <div><dt>Wickets</dt><dd>0</dd></div>
+    </dl>
+  </header>
+
+  <main>
+    <section class="match" aria-label="Bowl an over">
+      <div class="ground">
+        <svg id="field" viewBox="0 0 400 400" role="img" aria-label="Cricket ground seen from above">
+          <circle class="grass" cx="200" cy="200" r="196"/>
+          <circle class="mown" cx="200" cy="200" r="150"/>
+          <circle class="grass" cx="200" cy="200" r="104"/>
+          <circle class="rope" cx="200" cy="200" r="182"/>
+          <rect class="pitch" x="182" y="128" width="36" height="144" rx="3"/>
+          <path class="crease" d="M172 150H228M172 250H228"/>
+          <path class="stumps" d="M192 138v-9M200 138v-9M208 138v-9M192 271v-9M200 271v-9M208 271v-9"/>
+          <g id="shots"></g>
+          <rect id="bat" class="bat" x="206" y="140" width="9" height="34" rx="3"/>
+          <circle id="ball" class="ball" cx="200" cy="254" r="7"/>
+        </svg>
+        <button type="button" id="bowl">Bowl</button>
+      </div>
+
+      <div class="screen">
+        <ol class="over" id="over" aria-label="This over: pick any ball"></ol>
+        <div id="call" aria-live="polite">
+          <p class="shout">Over to you</p>
+          <h2>Bowl me an over</h2>
+          <p>Six balls, and each one shows something I've built. In a hurry? Tap any ball above.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="book" aria-labelledby="h-book">
+      <h2 id="h-book">Scorebook <small>the innings so far</small></h2>
+      <ol id="innings"></ol>
+    </section>
+
+    <section class="next">
+      <p>NEXT BATTER</p>
+      <h2>You?</h2>
+      <p class="links">
+        <a class="mail" href="mailto:rg.ratn@gmail.com">rg.ratn@gmail.com</a>
+        <a href="https://github.com/RG-7" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/ratn/" target="_blank" rel="noreferrer">LinkedIn</a>
+      </p>
+    </section>
+  </main>
+
+  <script src="../../content.js"></script>
+  <script src="app.js"></script>
+  <script src="../../themes.js"></script>
+</body>
+</html>
