@@ -192,8 +192,12 @@
     slip.type = "button";
     slip.setAttribute("aria-label", "Tear off a slip and copy my email address");
     slip.addEventListener("click", async () => {
-      slip.classList.add("torn");
-      slip.disabled = true;
+      // The slip falls and leaves a torn gap. The last one always stays.
+      if (tabs.querySelectorAll(".slip:not(.torn)").length > 1) {
+        slip.classList.add("torn");
+        slip.disabled = true;
+        setTimeout(() => slip.replaceWith(make("i", "gone")), 500);
+      }
       try {
         await navigator.clipboard.writeText("rg.ratn@gmail.com");
         remarks.textContent = "copied rg.ratn@gmail.com. see you in your inbox.";

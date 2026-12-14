@@ -114,7 +114,6 @@ h1 { font: 400 clamp(2.1rem, 5vw, 3.7rem)/1 var(--title); text-transform: upperc
 
 footer { margin: 10px calc(-1 * clamp(14px, 3.6vw, 46px)) 0; text-align: center; font-size: .95rem; }
 footer p { padding: 0 14px 7px; }
-.mail { display: none; }
 .tabs { display: grid; grid-template-columns: repeat(8, 1fr); border-top: 1.5px dashed var(--rule); }
 .slip { height: 112px; writing-mode: vertical-rl; rotate: 0deg; justify-self: stretch; font: 500 .7rem var(--sans); white-space: nowrap; border-right: 1px dashed var(--rule); display: flex; align-items: center; justify-content: center; transform-origin: top center; transition: translate .5s ease-in, rotate .5s ease-in, opacity .5s; }
 .slip:hover { background: #fff3c9; }
@@ -126,7 +125,6 @@ footer p { padding: 0 14px 7px; }
 html:not(.js) body { display: block; }
 #stories article { background: var(--paper); max-width: 620px; margin: 16px auto; padding: 24px; }
 html:not(.js) .table, html:not(.js) .hint, html:not(.js) .tabs { display: none; }
-html:not(.js) .mail { display: inline; }
 
 dialog {
   margin: auto; width: min(520px, 100% - 28px); max-height: calc(100dvh - 40px);
@@ -147,6 +145,22 @@ article p + p { margin-top: 10px; }
 .figure b { font: 400 2.4rem/1 var(--title); color: var(--red); margin-right: 8px; vertical-align: -4px; }
 dialog form { text-align: right; margin-top: 14px; }
 dialog form button { font: 1.15rem var(--hand); color: var(--pen); text-decoration: underline; text-underline-offset: 3px; }
+
+/* laptop screens: tighten up so the slips show without scrolling */
+@media (min-width: 701px) and (max-height: 900px) {
+  body { padding-block: 8px; }
+  .sheet { padding-top: 12px; }
+  .photo img { height: 118px; }
+  .photo { width: 108px; }
+  .table { grid-template-rows: repeat(5, minmax(50px, auto)); }
+  .entry { padding-block: 4px; }
+  .entry::before { inset: 5px 6px; }
+  .intro { margin-top: 6px; }
+  .hint { margin-top: 2px; }
+  .below { margin-top: 6px; min-height: 48px; }
+  footer { margin-top: 4px; }
+  .slip { height: 100px; font-size: .64rem; }
+}
 
 /* ---------- phones: the same sheet as a simple list ---------- */
 @media (max-width: 700px) {
