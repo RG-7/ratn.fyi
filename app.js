@@ -5,23 +5,22 @@
   const table = document.getElementById("table");
   const remarks = document.getElementById("remarks");
   const restore = document.getElementById("restore");
-  const DAY = ["Mon", "Tue", "Wed", "Thu", "Fri"];
-  const PERIOD = ["I", "II", "III", "IV", "V", "VI"];
+  const ROW = ["Now", "Built", "Worked", "Studied", "Next"];
 
-  // id, periods, day, start, printed name, printed detail, remark
+  // id, periods, row, start, highlighter, printed name, printed detail, remark
   const blocks = [
-    ["timetable", 3, 0, 0, "Timetable Management System", "Go · Flutter · PostgreSQL", "funded with about ₹20 lakh, serves 8,000+ students and faculty."],
-    ["army", 2, 0, 3, "Banned App Detection", "Indian Army", "tested by more than 250 soldiers."],
-    ["defronix", 1, 1, 0, "Defronix", "Cyber security", "analyst intern, June 2023 to January 2024."],
-    ["rapsapp", 1, 1, 1, "RAPSAPP", "Flutter", "freelance Flutter developer, June to July 2024."],
-    ["agent", 3, 1, 3, "AI Test Automation", "agents · Playwright · pgvector", "agents that test software, designed around 14,000+ test cases."],
-    ["walker", 3, 2, 0, "Walker Digital Table Systems", "Associate Software Developer", "working here since July 2026. Java, Spring Boot, Kafka."],
-    ["btech", 2, 2, 3, "B.Tech, Computer Science", "Thapar Institute", "2023 to 2026, CGPA 7.45."],
-    ["sliet", 2, 3, 0, "Diploma, Computer Science", "SLIET", "2020 to 2023. where it started."],
-    ["invory", 2, 3, 3, "Invory (in progress)", "Go · PostgreSQL · Redis", "inventory that bends to each business, not the other way round."],
-    ["devagent", 2, 4, 0, "Developer Agent (in progress)", "Java · local models", "an assistant that works inside a real dev environment."],
-    ["hello", 1, 4, 5, "Say hello", "free period", "write to rg.ratn@gmail.com, I read it."]
-  ].map(([id, len, d, s, name, detail, about]) => ({ id, len, name, detail, about, home: { d, s } }));
+    ["walker", 3, 0, 0, "now", "Walker Digital Table Systems", "Associate Software Developer", "since July 2026. Java, Spring Boot, Kafka. In one effort, operations went from 3–5 s to under 1 s."],
+    ["invory", 2, 0, 3, "now", "Invory", "inventory platform, in progress", "multi-tenant inventory that bends to each business. Go, PostgreSQL, Redis."],
+    ["devagent", 1, 0, 5, "now", "Dev Agent", "in progress", "an AI assistant that works inside a real dev environment. Java, local models."],
+    ["timetable", 3, 1, 0, "built", "Timetable Management System", "8,000+ users · ₹20 lakh funded", "academic scheduling without clashes: courses, faculty, rooms, time slots. Go, Flutter, PostgreSQL."],
+    ["agent", 2, 1, 3, "built", "AI Test Automation", "14,000+ test cases", "agents that run the application in a browser and judge the result. Python, Playwright, pgvector."],
+    ["army", 1, 1, 5, "built", "Banned App Check", "Indian Army", "finds banned apps on a device. Tested by more than 250 soldiers."],
+    ["defronix", 2, 2, 0, "worked", "Defronix", "cyber security intern", "analyst intern, June 2023 to January 2024."],
+    ["rapsapp", 2, 2, 3, "worked", "RAPSAPP", "freelance Flutter developer", "mobile work, June to July 2024."],
+    ["sliet", 2, 3, 0, "studied", "Diploma, SLIET", "2020 – 2023", "Computer Science. where it started."],
+    ["btech", 2, 3, 3, "studied", "B.Tech, Thapar", "2023 – 2026", "Computer Science, CGPA 7.45."],
+    ["hello", 3, 4, 0, "next", "This slot is free.", "write to me →", "work, ideas or just hello: rg.ratn@gmail.com"]
+  ].map(([id, len, d, s, kind, name, detail, about]) => ({ id, len, kind, name, detail, about, home: { d, s } }));
 
   const printed = () => Object.fromEntries(blocks.map(b => [b.id, b.home]));
   let placed = printed();
@@ -32,21 +31,17 @@
     if (text) el.textContent = text;
     return el;
   };
-  // --d: day, --c: column (lunch is column 3), --len: periods
+  // --d: row, --c: column (lunch is column 3), --o: reading order on phones
   const put = (el, slot, len) => {
     el.style.setProperty("--d", slot.d);
     el.style.setProperty("--c", slot.s + (slot.s >= S.LUNCH ? 1 : 0));
     el.style.setProperty("--len", len);
+    el.style.setProperty("--o", slot.d * 10 + slot.s + 1);
   };
 
-  PERIOD.forEach((p, s) => {
-    const head = make("span", "head period", p);
-    put(head, { d: 0, s }, 1);
-    table.append(head);
-  });
-  DAY.forEach((name, d) => {
-    const head = make("span", "head day", name);
-    head.style.setProperty("--d", d);
+  ROW.forEach((name, d) => {
+    const head = make("span", "head row", name);
+    put(head, { d, s: -1 }, 1);
     table.append(head);
   });
   table.append(make("span", "lunch", "LUNCH"));
@@ -65,14 +60,14 @@
     b.old.setAttribute("aria-hidden", "true");
     b.el = make("button", "entry");
     b.el.type = "button";
-    b.el.dataset.len = b.len;
+    b.el.dataset.kind = b.kind;
     b.el.append(make("b", "", b.name), make("small", "", b.detail));
     table.append(b.old, b.el);
     wire(b);
   }
 
   const same = (a, b) => a.d === b.d && a.s === b.s;
-  const where = at => `${DAY[at.d]} ${PERIOD[at.s]}`;
+  const narrow = () => matchMedia("(max-width: 700px)").matches;
 
   function draw() {
     for (const b of blocks) {
@@ -82,7 +77,7 @@
       b.el.classList.toggle("pen", moved);
       // Show the struck-out print only where the old place is now empty.
       b.old.hidden = !moved || blocks.some(o => S.overlaps(b.home, b.len, placed[o.id], o.len));
-      b.el.setAttribute("aria-label", `${b.name}, ${where(at)}. Arrow keys move it.`);
+      b.el.setAttribute("aria-label", `${b.name}, ${ROW[at.d]} row, slot ${at.s + 1}. Arrow keys move it.`);
     }
     restore.hidden = blocks.every(b => same(placed[b.id], b.home));
   }
@@ -91,12 +86,23 @@
     const { placed: next } = S.solve(blocks, placed, { [b.id]: slot });
     if (!next) { remarks.textContent = "that one can't go there."; return draw(); }
     const others = blocks.filter(o => o !== b && !same(next[o.id], placed[o.id]));
-    const changed = !same(slot, placed[b.id]);
+    const from = placed[b.id], changed = !same(slot, from);
     placed = next;
     draw();
     if (!changed) return;
-    remarks.textContent = `${b.name} → ${where(slot)}.` +
-      (others.length ? ` also shifted ${others.map(o => o.name).join(", ")}.` : " nothing else had to move.");
+    remarks.textContent = (from.d === slot.d ? `moved ${b.name} along.` : `moved ${b.name} to "${ROW[slot.d]}".`) +
+      (others.length ? ` also shifted ${others.map(o => o.id === "hello" ? "the free slot" : o.name).join(", ")}.` : " nothing else had to move.");
+  }
+
+  // On phones the remarks box is far below, so the note opens under the entry.
+  const note = make("p", "scrawl note");
+  function tell(b) {
+    const text = `${b.name.replace(/\.$/, "")}: ${b.about}`;
+    remarks.textContent = text;
+    note.textContent = b.about;
+    note.style.setProperty("--o", b.el.style.getPropertyValue("--o"));
+    b.el.after(note);
+    if (b.id === "hello") location.href = "mailto:rg.ratn@gmail.com";
   }
 
   function slotNear(b, x, y) {
@@ -116,7 +122,8 @@
     const lift = () => { drag.active = dragged = true; el.classList.add("lifted"); };
 
     el.addEventListener("pointerdown", e => {
-      if (e.button) return;
+      dragged = false;
+      if (e.button || narrow()) return; // phones show a plain list
       const r = el.getBoundingClientRect();
       drag = { x: e.clientX, y: e.clientY, left: r.left, top: r.top, active: false };
       dragged = false;
@@ -153,17 +160,17 @@
 
     el.addEventListener("click", e => {
       if (dragged && e.detail !== 0) return;
-      remarks.textContent = `${b.name}: ${b.about}`;
+      tell(b);
     });
 
     el.addEventListener("keydown", e => {
       const step = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
       if (!step) return;
       e.preventDefault();
-      // On narrow screens days run across and periods run down.
-      const [x, y] = step, tall = matchMedia("(max-width: 700px)").matches;
+      if (narrow()) return;
+      const [x, y] = step;
       for (let k = 1; k < S.PERIODS; k++) {
-        const slot = { d: placed[b.id].d + (tall ? x : y) * k, s: placed[b.id].s + (tall ? y : x) * k };
+        const slot = { d: placed[b.id].d + y * k, s: placed[b.id].s + x * k };
         if (S.fits(b.len, slot)) return move(b, slot);
       }
     });
