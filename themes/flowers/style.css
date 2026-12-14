@@ -1,0 +1,74 @@
+/* An early-morning flower market: jute, cane and heaps of colour. */
+:root {
+  --leaf: #12402f;
+  --cream: #fdf3da;
+  --rani: #b51457;
+  --gold: #ffb000;
+  --ink: #2b1a10;
+  --head: "Rozha One", Georgia, serif;
+  --body: "Hind", system-ui, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+body { background: var(--leaf) radial-gradient(ellipse at 50% 0, #2a6b4c, transparent 60%); color: var(--cream); font: 17px/1.55 var(--body); overflow-x: hidden; }
+a { color: inherit; }
+button, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+header { text-align: center; padding: 20px 16px; }
+header [lang="hi"] { font: 700 clamp(1.8rem, 5vw, 2.6rem)/1.4 "Amita", var(--body); color: var(--gold); }
+h1 { font: 400 clamp(2.4rem, 7vw, 4.2rem)/1.15 var(--head); }
+h2 { font: 400 2rem/1.3 var(--head); text-align: center; }
+
+main { width: min(1140px, 100% - 20px); margin: 0 auto; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 30px; align-items: start; }
+.stall { background: repeating-linear-gradient(45deg, #b98a4e 0 3px, #ab7c42 3px 6px); border-radius: 12px; border: 6px solid #6d4418; padding: 12px; color: var(--ink); box-shadow: 0 18px 30px rgba(0,0,0,.35); }
+.baskets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 8px; }
+.basket { background: none; border: 0; display: flex; flex-direction: column; align-items: center; min-width: 0; transition: translate .2s; }
+.basket:hover { translate: 0 -5px; }
+.basket svg { display: block; width: 100%; height: auto; filter: drop-shadow(0 8px 5px rgba(40,20,5,.45)); }
+.name { background: var(--cream); border-radius: 4px; padding: 0 10px; margin-top: 6px; font-weight: 700; rotate: -2deg; box-shadow: 0 2px 4px rgba(0,0,0,.3); }
+.kind { font-size: .82rem; font-weight: 700; margin-top: 2px; }
+.basket[aria-pressed="true"] .name { background: var(--rani); color: #fff; }
+.basket.picked .name::after { content: " ✓"; }
+
+.work { scroll-margin-top: 8px; }
+.thread { text-align: center; }
+#garland { display: block; width: 100%; max-width: 440px; margin: 0 auto; overflow: visible; }
+#count { font-weight: 700; margin-top: 6px; }
+.doing { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin: 8px 0 16px; }
+.doing button { border-radius: 30px; padding: 5px 22px; font-weight: 700; }
+#hang { background: var(--gold); color: var(--ink); border: 0; }
+#again { background: none; border: 2px solid var(--cream); }
+.slip { background: var(--cream); color: var(--ink); border-radius: 4px; padding: 20px 24px; border-top: 8px solid var(--rani); box-shadow: 0 14px 24px rgba(0,0,0,.35); }
+.slip h2 { text-align: left; font-size: 1.7rem; }
+.slip img { float: right; width: 92px; height: 92px; object-fit: cover; object-position: 50% 20%; border-radius: 50%; border: 4px solid var(--gold); margin-left: 12px; }
+.tools { color: var(--rani); font-weight: 700; font-size: .9rem; }
+.figure b { font: 400 2.8rem/1.3 var(--head); color: var(--rani); margin-right: 8px; }
+.wait { text-align: center; font: 400 1.25rem/1.5 var(--head); padding: 16px 0; }
+
+.fields, .order { width: min(1040px, 100% - 24px); margin: 56px auto 0; text-align: center; }
+#fields { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 18px; }
+#fields li { background: var(--cream); color: var(--ink); border-radius: 10px; padding: 16px 14px 20px; border-bottom: 14px solid #6b8f2a; }
+.hindi { color: var(--rani); font: 700 1.2rem "Amita", var(--body); }
+#fields h3 { font: 400 1.4rem/1.3 var(--head); }
+.when { font-weight: 700; font-size: .9rem; }
+#fields p:last-child { font-size: .93rem; line-height: 1.45; }
+.order { max-width: 500px; padding-bottom: 56px; }
+#form { display: grid; gap: 8px; margin: 14px 0 10px; text-align: left; }
+#form label { font-weight: 700; }
+textarea { width: 100%; background: var(--cream); color: var(--ink); border: 3px solid var(--gold); border-radius: 8px; padding: 10px 12px; resize: vertical; }
+#form button { justify-self: center; background: var(--rani); color: #fff; border: 0; border-radius: 30px; padding: 7px 34px; font-weight: 700; }
+#sent { font-size: .9rem; opacity: .85; overflow-wrap: anywhere; }
+.links { margin-top: 12px; font-weight: 700; }
+
+@media (max-width: 860px) {
+  main { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .stall { padding: 8px 6px; }
+  .baskets { gap: 6px; }
+  .name { font-size: .85rem; padding: 0 6px; white-space: nowrap; }
+  .kind { font-size: .7rem; line-height: 1.3; }
+  #garland { max-width: 320px; }
+  #fields { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
