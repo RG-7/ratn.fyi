@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ratn Govindam — the known world</title>
+  <meta name="description" content="Ratn Govindam, software engineer from Samastipur. An explorer's map of what they have built.">
+  <link rel="canonical" href="https://ratn.fyi">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Tiro+Devanagari+Hindi&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>The Known World of Ratn Govindam</h1>
+    <p><span lang="hi">रत्न गोविन्दम</span> · software engineer from Samastipur · not to scale</p>
+  </header>
+
+  <main>
+    <div class="frame">
+      <div class="sea" id="sea">
+        <svg id="chart" viewBox="0 0 1000 700" aria-label="Map of islands. Choose one to sail there."></svg>
+      </div>
+    </div>
+    <div class="ports" id="ports" role="group" aria-label="Islands"></div>
+    <article class="log" id="log" aria-live="polite"></article>
+  </main>
+
+  <section aria-labelledby="h-land">
+    <h2 id="h-land">The overland route</h2>
+    <ol id="route"></ol>
+  </section>
+
+  <section class="bottle" aria-labelledby="h-bottle">
+    <h2 id="h-bottle">Message in a bottle</h2>
+    <form id="form">
+      <label for="note">Your message</label>
+      <textarea id="note" rows="5" required placeholder="Hello Ratn,"></textarea>
+      <button type="submit">Cork it and throw</button>
+    </form>
+    <p id="sent" aria-live="polite">It opens in your email app, addressed to rg.ratn@gmail.com.</p>
+    <p class="links"><a href="https://github.com/RG-7" target="_blank" rel="noreferrer">GitHub</a> · <a href="https://www.linkedin.com/in/ratn/" target="_blank" rel="noreferrer">LinkedIn</a></p>
+  </section>
+
+  <script src="../../content.js"></script>
+  <script src="app.js"></script>
+  <script src="../../themes.js"></script>
+</body>
+</html>
