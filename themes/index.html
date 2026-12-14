@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en" data-gallery>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thirty looks — Ratn Govindam</title>
+  <meta name="description" content="One portfolio, built thirty ways. See every look and which day it opens on ratn.fyi.">
+  <link rel="canonical" href="https://ratn.fyi/themes/">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Hind:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+  <nav class="top">
+    <a href="../">Ratn Govindam</a>
+    <span><a href="#month">This month</a> <a href="#all">All looks</a></span>
+  </nav>
+
+  <header>
+    <p class="hindi" lang="hi">तीस रंग</p>
+    <h1><span id="total">30</span> looks,<br>one person.</h1>
+    <p>I'm a software engineer from Samastipur. My portfolio has been built <span class="count">30</span> different ways, and <a href="../">ratn.fyi</a> opens a new one every day.</p>
+  </header>
+
+  <a class="today" id="today" href="../"></a>
+
+  <section id="month" aria-labelledby="h-month">
+    <div class="month-head">
+      <button type="button" id="prev" aria-label="Previous month">←</button>
+      <h2 id="h-month" aria-live="polite"></h2>
+      <button type="button" id="next" aria-label="Next month">→</button>
+    </div>
+    <p class="rule" id="rule"></p>
+    <ol class="week" aria-hidden="true"><li>Mon</li><li>Tue</li><li>Wed</li><li>Thu</li><li>Fri</li><li>Sat</li><li>Sun</li></ol>
+    <ol class="days" id="days"></ol>
+  </section>
+
+  <section id="all" aria-labelledby="h-all">
+    <h2 id="h-all">The whole collection</h2>
+    <p class="rule">From the first to the last. Open any of them, any day.</p>
+    <ol class="looks" id="looks"></ol>
+  </section>
+
+  <footer>
+    <p>Built by hand with plain HTML, CSS and JavaScript.</p>
+    <p><a href="mailto:rg.ratn@gmail.com">rg.ratn@gmail.com</a> · <a href="https://github.com/RG-7" target="_blank" rel="noreferrer">GitHub</a> · <a href="https://www.linkedin.com/in/ratn/" target="_blank" rel="noreferrer">LinkedIn</a></p>
+  </footer>
+
+  <script src="../themes.js"></script>
+  <script src="gallery.js"></script>
+</body>
+</html>
