@@ -1,434 +1,104 @@
-/* =========================================================
-   ratn.fyi — Book Site Stylesheet
-   ========================================================= */
-
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=IM+Fell+English:ital@0;1&display=swap');
-
-/* ----- Design Tokens ----- */
+/* A printed timetable pinned to a green notice board. */
 :root {
-  --paper:     #eae5d9;
-  --ink:       #171510;
-  --muted-ink: #625b4e;
-  --rule:      rgba(38, 31, 21, .42);
-  --display:   "Cormorant Garamond", Georgia, serif;
-  --reading:   "EB Garamond", Georgia, serif;
-  --imprint:   "IM Fell English", Georgia, serif;
+  --paper: #f3f1e9;
+  --ink: #1c1b19;
+  --pen: #1f3f99;
+  --print: "Times New Roman", "Liberation Serif", Tinos, serif;
+  --hand: "Kalam", "Bradley Hand", cursive;
 }
+* { box-sizing: border-box; margin: 0; padding: 0; }
 
-/* ----- Reset ----- */
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-html {
-  min-height: 100%;
-  background: var(--paper);
-  scroll-behavior: smooth;
-}
-
-/* ----- Body / Paper texture ----- */
 body {
-  min-height: 100svh;
+  min-height: 100vh;
+  display: grid; place-items: center;
+  padding: clamp(10px, 2vw, 24px);
+  background-color: #3f5a4a;
+  /* felt grain */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .5 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   color: var(--ink);
-  background-color: var(--paper);
-  background-image:
-    radial-gradient(ellipse at 20% 25%, rgba(255,255,255,.38), transparent 55%),
-    radial-gradient(ellipse at 80% 70%, rgba(155,135,100,.09), transparent 60%),
-    radial-gradient(ellipse at 50% 50%, transparent 45%, rgba(130,110,80,.08) 100%),
-    repeating-linear-gradient(91deg, rgba(100,80,50,.012) 0, transparent 1px, transparent 3px);
-  font-family: var(--reading);
-  overflow-x: hidden;
+  font: 16px/1.3 var(--print);
 }
 
-/* Fine paper grain */
-body::before {
-  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 20;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  opacity: .15; mix-blend-mode: multiply;
-}
-
-/* Dust specks */
-body::after {
-  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 21;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 250 250' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23796c55'%3E%3Cellipse cx='22' cy='38' rx='.7' ry='1.1'/%3E%3Cellipse cx='91' cy='72' rx='1' ry='.6'/%3E%3Cellipse cx='180' cy='23' rx='.6' ry='1'/%3E%3Cellipse cx='211' cy='145' rx='.8' ry='.6'/%3E%3Cellipse cx='54' cy='191' rx='.7' ry='1'/%3E%3Cellipse cx='137' cy='221' rx='1' ry='.5'/%3E%3Cellipse cx='230' cy='82' rx='.6' ry='.8'/%3E%3Cellipse cx='110' cy='155' rx='.5' ry='1'/%3E%3C/g%3E%3C/svg%3E");
-  opacity: .22;
-}
-
-button, a { color: inherit; }
-button { font: inherit; }
-
-/* ----- Stage / layout ----- */
-/*
-  Landscape orientation: stage fills the full viewport.
-  Horizontal padding alone defines the margins — no inner
-  width cap. Content breathes across the whole page.
-*/
-.stage {
-  min-height: 100svh;
-  display: grid; place-items: start center;
-  /* 5vw ≈ 72px on 1440px, 48px on 960px, never below 28px */
-  padding: clamp(36px, 5vh, 64px) clamp(28px, 5vw, 80px) clamp(36px, 5vh, 64px);
-  position: relative; isolation: isolate;
-}
-
-/* ----- Book container ----- */
-/*
-  Full-width, no fixed height, no floating-rectangle decoration.
-  The turn-sheet overlay still animates across the full width.
-*/
-.book {
-  width: 100%;
+.sheet {
   position: relative;
-  display: flex; flex-direction: column;
-  transform-style: preserve-3d;
+  width: min(1100px, 100%);
+  background: var(--paper);
+  padding: clamp(14px, 2.2vw, 28px) clamp(14px, 3.6vw, 46px) 14px;
+  rotate: -.35deg;
+  box-shadow: 0 1px 2px rgba(0,0,0,.4), 0 14px 30px -12px rgba(0,0,0,.6);
 }
+.pin { position: absolute; width: 15px; height: 15px; border-radius: 50%; background: #9c2b22; box-shadow: inset -3px -3px 4px rgba(0,0,0,.35), 3px 5px 4px rgba(0,0,0,.3); }
+.tl { top: 9px; left: 11px; } .tr { top: 9px; right: 11px; }
+.bl { bottom: 9px; left: 11px; } .br { bottom: 9px; right: 11px; }
 
-/* ----- Page content area ----- */
-/*
-  No max-width cap — content fills the full width
-  that the stage padding leaves available.
-  Think landscape book, not portrait page.
-*/
-.page-content {
-  width: 100%;
-  animation: settle .55s ease both;
-}
+header { position: relative; text-align: center; padding: 0 170px; min-height: 150px; }
+.ref { position: absolute; left: 0; top: 4px; display: flex; flex-direction: column; text-align: left; font-size: .85rem; }
+h1 { font-size: clamp(1.7rem, 3.4vw, 2.4rem); line-height: 1.1; text-transform: uppercase; letter-spacing: .02em; }
+.role { font-size: 1.05rem; }
+.title { margin-top: 6px; font-weight: 700; font-size: 1.15rem; text-transform: uppercase; text-decoration: underline; text-underline-offset: 4px; }
+.title span { text-transform: none; font-weight: 400; font-size: 1rem; }
+.intro { margin-top: 6px; }
 
-@keyframes settle {
-  from { opacity: .25; transform: translateY(5px); }
-  to   { opacity: 1;   transform: translateY(0); }
-}
+.photo { position: absolute; right: 0; top: -2px; width: 128px; rotate: 2.2deg; background: #fff; padding: 5px; box-shadow: 0 2px 5px rgba(0,0,0,.35); }
+.photo img { display: block; width: 100%; height: 148px; object-fit: cover; object-position: 50% 20%; }
+.staple { position: absolute; top: 7px; left: -9px; width: 30px; height: 4px; rotate: -44deg; background: linear-gradient(#e8e8e8, #7d7f83); box-shadow: 0 1px 1px rgba(0,0,0,.5); }
 
-/* ----- Cover / masthead ----- */
-.masthead { text-align: center; margin-bottom: 38px; }
+.scrawl { font-family: var(--hand); color: var(--pen); }
+.hint { margin: 4px 0 0; font-size: 1.05rem; rotate: -.6deg; }
 
-.name {
-  font-family: var(--display); font-weight: 700; text-transform: uppercase;
-  /* Larger range now that we have the full canvas */
-  font-size: clamp(4rem, 11vw, 8rem); line-height: .80;
-  letter-spacing: -.055em; margin: 0 auto 24px;
+/* ruled table: column 1 is the day, column 5 is lunch */
+.table {
+  display: grid;
+  grid-template-columns: 52px repeat(3, minmax(0, 1fr)) 34px repeat(3, minmax(0, 1fr));
+  grid-template-rows: 28px repeat(5, minmax(54px, auto));
+  border-top: 1.5px solid var(--ink); border-left: 1.5px solid var(--ink);
 }
-.name span { display: block; }
+.head, .cell, .lunch { border-right: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); }
+.head { display: flex; align-items: center; justify-content: center; font-weight: 700; text-transform: uppercase; }
+.corner { grid-area: 1 / 1; }
+.period { grid-row: 1; grid-column: calc(var(--c) + 2); }
+.day { grid-column: 1; grid-row: calc(var(--d) + 2); }
+.lunch { grid-column: 5; grid-row: 1 / -1; display: flex; align-items: center; justify-content: center; writing-mode: vertical-rl; font-weight: 700; letter-spacing: .5em; }
+.cell, .entry, .old { grid-row: calc(var(--d) + 2); grid-column: calc(var(--c) + 2) / span var(--len); }
 
-.descriptor { font-family: var(--display); font-weight: 600; font-size: 1.35rem; }
+/* cover the inner rules of a merged slot, keep the outer ones */
+.entry, .old { margin: 0 1.5px 1.5px 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; min-width: 0; }
+.entry { position: relative; z-index: 1; border: 0; background: var(--paper); color: inherit; font: inherit; line-height: 1.15; padding: 2px 4px; cursor: grab; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.entry b { font-size: 1.02rem; }
+.entry small { font-size: .85rem; }
+.entry:hover { background: #fbf3b8; }
+.entry:focus-visible { outline: 2px solid var(--pen); }
+.entry.pen { font-family: var(--hand); color: var(--pen); rotate: -1deg; }
+.entry.pen b { font-size: .98rem; }
+.entry.lifted { z-index: 5; cursor: grabbing; background: #fbf3b8; box-shadow: 0 8px 18px rgba(0,0,0,.3); }
+.old { font-weight: 700; color: #77746c; text-decoration: line-through; text-decoration-color: var(--pen); text-decoration-thickness: 2px; pointer-events: none; }
+.old[hidden] { display: none; }
 
-.location {
-  margin-top: 7px; color: var(--muted-ink);
-  font: .92rem var(--imprint); letter-spacing: .06em;
-}
+.below { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; margin-top: 8px; }
+.remarks { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; min-height: 48px; align-content: flex-start; }
+.remarks p { flex: 1 1 260px; font-size: 1.1rem; }
+#restore { flex-basis: 100%; text-align: left; border: 0; background: none; cursor: pointer; font: inherit; text-decoration: underline; }
+.sign { display: flex; flex-direction: column; align-items: center; white-space: nowrap; }
+.sign span { font-size: 1.8rem; line-height: 1; rotate: -7deg; }
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px; margin-top: 6px; padding: 6px 14px 2px; border-top: 1px solid var(--ink); font-size: .95rem; }
+a { color: inherit; }
 
-.edition {
-  margin-top: 11px; color: var(--muted-ink);
-  font: .88rem var(--imprint); letter-spacing: .07em;
-}
-
-/* ----- Table of contents ----- */
-/* On wide screens the TOC can be wider too */
-.index-list { list-style: none; width: 100%; max-width: 680px; margin: 0 auto; }
-.index-list li + li { margin-top: 15px; }
-
-.index-link {
-  display: flex; align-items: baseline; gap: 10px; text-decoration: none;
-  font: 500 1.12rem var(--reading); text-transform: uppercase; letter-spacing: .015em;
-  transition: opacity .2s ease;
-}
-.index-link:hover { opacity: .58; }
-.index-link .label { white-space: nowrap; }
-.index-link .sub-label {
-  font-size: .82rem; text-transform: none; letter-spacing: 0;
-  color: var(--muted-ink); font-style: italic; white-space: nowrap;
-  font-family: var(--imprint);
-}
-.index-link .leader {
-  flex: 1; min-width: 18px; height: .75em;
-  background-image: radial-gradient(circle, currentColor .8px, transparent 1px);
-  background-size: 8px 4px; background-repeat: repeat-x; background-position: left 78%;
-  opacity: .78;
-}
-.index-link .number { font: 1rem var(--imprint); }
-
-/* ----- Chapter heading ----- */
-.page-heading { text-align: center; margin: 0 0 36px; }
-.chapter-number {
-  display: block; color: var(--muted-ink);
-  font: .95rem var(--imprint); letter-spacing: .14em; margin-bottom: 11px;
-}
-h2 {
-  /* Larger heading range for the wide canvas */
-  font: 600 clamp(2.8rem, 6vw, 4.5rem)/.92 var(--display);
-  letter-spacing: -.03em;
-}
-.chapter-epigraph {
-  color: var(--muted-ink); font: italic 1.02rem/1.5 var(--reading);
-  text-align: center; margin-top: 10px;
-}
-
-/* ----- Ornament divider ----- */
-.ornament {
-  text-align: center; margin: 21px 0 25px;
-  color: var(--muted-ink); font: 1.1rem var(--imprint);
-}
-
-/* ----- Prose ----- */
-.prose { font: 1.25rem/1.65 var(--reading); }
-.prose p + p { margin-top: 18px; }
-
-/*
-  On wide screens, run long prose in two balanced columns.
-  Each chapter page uses .prose directly — columns kick in
-  only when there's genuinely room (> 740px content width).
-*/
-@supports (column-count: 2) {
-  @media (min-width: 900px) {
-    .prose.two-col {
-      column-count: 2;
-      column-gap: clamp(32px, 4vw, 64px);
-      column-rule: 1px solid var(--rule);
-    }
-    .prose.two-col h3 {
-      column-span: all; /* headings span both columns */
-    }
-    .prose.two-col .project + .project {
-      break-before: avoid;
-    }
-  }
-}
-
-.prose h3 {
-  font: 600 1.65rem/1.1 var(--display);
-  margin: 30px 0 4px;
-}
-.prose .role-line {
-  color: var(--muted-ink); font: italic .95rem var(--imprint);
-  margin-bottom: 10px;
-}
-.prose ul { margin: 8px 0 0 22px; }
-.prose li { padding-left: 3px; margin: 4px 0; }
-.prose a {
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
-}
-
-/* ----- Project entries ----- */
-.project + .project { margin-top: 32px; padding-top: 30px; border-top: 1px dotted var(--rule); }
-.project-meta {
-  color: var(--muted-ink); font: italic .92rem var(--imprint);
-  margin-bottom: 10px;
-}
-
-/* Two-column project grid on wide screens */
-@media (min-width: 860px) {
-  .projects-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: clamp(24px, 3vw, 48px);
-  }
-  .projects-grid .project + .project {
-    margin-top: 0; padding-top: 0; border-top: none;
-  }
-  .projects-grid .project {
-    padding: 24px;
-    border: 1px dotted var(--rule);
-    border-radius: 2px;
-  }
-}
-
-/* ----- Timeline (Chapter V) ----- */
-.timeline { list-style: none; }
-.timeline li {
-  display: grid; grid-template-columns: 100px 1fr;
-  gap: 14px; padding: 9px 0;
-  border-bottom: 1px dotted var(--rule);
-}
-.timeline time { color: var(--muted-ink); font: .9rem var(--imprint); }
-.timeline span  { font-size: 1.1rem; line-height: 1.45; }
-
-/* ----- Links block ----- */
-.link-row { margin-bottom: 10px; }
-.link-row strong { font-family: var(--display); font-weight: 600; }
-
-/* ----- Small / muted note ----- */
-.small-note {
-  color: var(--muted-ink);
-  font: .95rem/1.45 var(--imprint);
-  margin-top: 20px;
-}
-.small-note-inline {
-  color: var(--muted-ink);
-  font: italic .9rem var(--imprint);
-}
-
-/* ----- HR rule ----- */
-.rule { border: none; border-top: 1px solid var(--rule); margin: 24px 0; }
-
-/* ----- Page footer (navigation) ----- */
-.page-footer {
-  position: relative; margin-top: 32px;
-  display: flex; justify-content: center; align-items: center; gap: 17px;
-  color: var(--muted-ink); font: .88rem var(--imprint);
-}
-.page-footer button, .theme-toggle {
-  border: 0; background: transparent; cursor: pointer; padding: 5px 7px;
-  font: inherit; color: inherit;
-}
-.page-footer button:hover, .theme-toggle:hover { color: var(--ink); }
-.page-footer .folio { min-width: 48px; text-align: center; }
-
-/* ----- Page-turn animation overlay ----- */
-/*
-  The turn-sheet simulates paper curling:
-  · perspective() is applied per-element so the fold foreshortens naturally
-  · The gradient layers a cast-shadow on the left, the paper body, and a
-    warm curl-away tone on the right edge
-  · A ::after pseudo-element adds a narrow highlight at the fold spine
-*/
-.turn-sheet {
-  position: absolute; inset: 0; z-index: 5; pointer-events: none;
-  transform-origin: left center;
-  background: linear-gradient(
-    to right,
-    rgba(52, 38, 20, .28)  0%,
-    rgba(52, 38, 20, .00)  3%,
-    rgba(252,247,238, .97) 5.5%,
-    #ede7d9                50%,
-    rgba(200,185,160, .86) 100%
-  );
-  opacity: 0;
-  border-radius: 0 1px 1px 0;
-}
-/* Fold-spine highlight — the bright crease where the page bends */
-.turn-sheet::after {
-  content: '';
-  position: absolute; top: 0; bottom: 0;
-  left: 5%; width: 2.5%;
-  background: linear-gradient(
-    to right,
-    rgba(255,255,255, 0),
-    rgba(255,255,255, .38),
-    rgba(255,255,255, 0)
-  );
-  pointer-events: none;
-}
-.book.turning-forward .turn-sheet {
-  animation: turn-forward .90s cubic-bezier(.36,.0,.18,1) both;
-}
-.book.turning-back .turn-sheet {
-  transform-origin: right center;
-  animation: turn-back .90s cubic-bezier(.36,.0,.18,1) both;
-}
-@keyframes turn-forward {
-  0%   { opacity: 0;   transform: perspective(1100px) rotateY(0deg); }
-  7%   { opacity: 1; }
-  48%  {              transform: perspective(1100px) rotateY(-88deg); }
-  100% { opacity: .05; transform: perspective(1100px) rotateY(-178deg); }
-}
-@keyframes turn-back {
-  0%   { opacity: .05; transform: perspective(1100px) rotateY(-178deg); }
-  7%   { opacity: 1; }
-  52%  {              transform: perspective(1100px) rotateY(-88deg); }
-  100% { opacity: 0;  transform: perspective(1100px) rotateY(0deg); }
-}
-
-/*
-  Backward turn — mirror the gradient and fold-highlight.
-  When going back the page peels from the LEFT edge, so:
-  · the dark cast-shadow belongs on the RIGHT
-  · the warm curl tone belongs on the LEFT
-  · the fold-spine crease moves to the right side
-*/
-.book.turning-back .turn-sheet {
-  background: linear-gradient(
-    to left,
-    rgba(52, 38, 20, .28)  0%,
-    rgba(52, 38, 20, .00)  3%,
-    rgba(252,247,238, .97) 5.5%,
-    #ede7d9                50%,
-    rgba(200,185,160, .86) 100%
-  );
-}
-.book.turning-back .turn-sheet::after {
-  left: auto;
-  right: 5%;
-}
-
-/* ----- Theme toggle — fixed top-right corner ----- */
-.theme-corner {
-  position: fixed; top: 15px; right: 18px; z-index: 30;
-  border: 0; background: transparent; cursor: pointer;
-  color: var(--muted-ink); font-size: 1.2rem; line-height: 1;
-  padding: 6px 8px;
-  transition: color .2s ease, opacity .2s ease;
-  opacity: .65;
-  font-family: inherit;
-}
-.theme-corner:hover { color: var(--ink); opacity: 1; }
-
-/* ----- Dark mode ----- */
-body.ink-dark {
-  --paper:     #29271f;
-  --ink:       #e8dfcc;
-  --muted-ink: #b4a991;
-  --rule:      rgba(232,223,204,.35);
-  background-color: var(--paper);
-  background-image:
-    radial-gradient(ellipse at 20% 25%, rgba(255,255,255,.035), transparent 55%),
-    radial-gradient(ellipse at 80% 70%, rgba(0,0,0,.14), transparent 60%),
-    repeating-linear-gradient(91deg, rgba(0,0,0,.025) 0, transparent 1px, transparent 3px);
-}
-/* no .book::before in dark mode either — edge decoration removed */
-body.ink-dark .turn-sheet {
-  background: linear-gradient(
-    to right,
-    rgba(0,0,0,.35)  0%,
-    rgba(0,0,0,.00)  3%,
-    rgba(55,51,41,.97) 5.5%,
-    #302d24          50%,
-    rgba(22,20,15,.88) 100%
-  );
-}
-body.ink-dark .turn-sheet::after {
-  background: linear-gradient(
-    to right,
-    rgba(255,255,255,0),
-    rgba(255,255,255,.12),
-    rgba(255,255,255,0)
-  );
-}
-/* Dark-mode backward turn mirror */
-body.ink-dark .book.turning-back .turn-sheet {
-  background: linear-gradient(
-    to left,
-    rgba(0,0,0,.35)    0%,
-    rgba(0,0,0,.00)    3%,
-    rgba(55,51,41,.97) 5.5%,
-    #302d24            50%,
-    rgba(22,20,15,.88) 100%
-  );
-}
-
-
-/* ----- Responsive ----- */
-@media (max-width: 600px) {
-  /* Mobile — compact, full-bleed */
-  .stage    { padding: 22px 18px 20px; }
-  .book     { padding-bottom: 44px; }
-  .masthead { margin-bottom: 32px; }
-  .index-link { font-size: 1.06rem; }
-  .index-list li + li { margin-top: 17px; }
-  .prose    { font-size: 1.16rem; }
-  .timeline li { grid-template-columns: 80px 1fr; }
-  .theme-corner { top: 12px; right: 14px; font-size: 1.1rem; }
-}
-
-@media (min-width: 601px) and (max-width: 1024px) {
-  /* Tablet — slightly larger type */
-  .prose { font-size: 1.19rem; }
-}
-
-/* ----- Reduced motion ----- */
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    scroll-behavior: auto !important;
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: .01ms !important;
-  }
+/* phones: days across, periods down */
+@media (max-width: 700px) {
+  body { padding: 8px; place-items: start center; }
+  .sheet { rotate: none; }
+  header { padding: 14px 0 0; }
+  .ref { position: static; flex-direction: row; justify-content: space-between; margin-bottom: 8px; font-size: .75rem; }
+  .photo { position: relative; top: 0; margin: 12px auto 0; width: 118px; }
+  .photo img { height: 138px; }
+  .table { grid-template-columns: 30px repeat(5, minmax(0, 1fr)); grid-template-rows: 28px repeat(3, 70px) 24px repeat(3, 70px); }
+  .corner { font-size: .6rem; }
+  .period { grid-column: 1; grid-row: calc(var(--c) + 2); }
+  .day { grid-row: 1; grid-column: calc(var(--d) + 2); font-size: .8rem; }
+  .lunch { grid-column: 1 / -1; grid-row: 5; writing-mode: horizontal-tb; }
+  .cell, .entry, .old { grid-column: calc(var(--d) + 2); grid-row: calc(var(--c) + 2) / span var(--len); }
+  .entry { padding: 2px; }
+  .entry b, .entry.pen b, .old { font-size: .72rem; overflow-wrap: anywhere; }
+  .entry small { display: none; }
+  .entry:not([data-len="1"]) b { writing-mode: vertical-rl; rotate: 180deg; font-size: .82rem; overflow-wrap: normal; max-height: 100%; }
 }
