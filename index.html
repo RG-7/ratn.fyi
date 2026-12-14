@@ -5,168 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ratn Govindam — Software Engineer</title>
   <meta name="description" content="Ratn Govindam, software engineer from Samastipur, Bihar. Built a timetable system serving 8,000+ students and faculty. Associate Software Developer at Walker Digital Table Systems.">
-  <meta name="author" content="Ratn Govindam">
   <link rel="canonical" href="https://ratn.fyi">
-  <meta name="theme-color" content="#27365a">
-
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ratn.fyi">
   <meta property="og:title" content="Ratn Govindam — Software Engineer">
-  <meta property="og:description" content="A timetable of my work. Drag anything, I'll re-fix the rest.">
+  <meta property="og:description" content="A new look every day. Software engineer from Samastipur, Bihar.">
   <meta property="og:image" content="https://ratn.fyi/og.png">
-  <meta property="og:locale" content="en_IN">
   <meta name="twitter:card" content="summary_large_image">
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Ratn Govindam",
-    "url": "https://ratn.fyi",
-    "image": "https://ratn.fyi/me.jpg",
-    "email": "rg.ratn@gmail.com",
-    "jobTitle": "Associate Software Developer",
-    "worksFor": { "@type": "Organization", "name": "Walker Digital Table Systems" },
-    "address": { "@type": "PostalAddress", "addressLocality": "Samastipur", "addressRegion": "Bihar", "addressCountry": "IN" },
-    "alumniOf": [
-      { "@type": "CollegeOrUniversity", "name": "Thapar Institute of Engineering & Technology" },
-      { "@type": "CollegeOrUniversity", "name": "Sant Longowal Institute of Engineering and Technology" }
-    ],
-    "sameAs": ["https://github.com/RG-7", "https://www.linkedin.com/in/ratn/"]
-  }
-  </script>
-
-  <script>document.documentElement.classList.add("js");</script>
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <!-- Gochi Hand and the signature font stand in until real handwriting is scanned -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Herr+Von+Muellerhoff&family=Libre+Caslon+Display&family=Libre+Caslon+Text:wght@400;700&family=Libre+Franklin:wght@400;500;700&family=Tiro+Devanagari+Hindi&display=swap">
-  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="sheet">
-    <i class="pin tl" aria-hidden="true"></i><i class="pin tr" aria-hidden="true"></i>
-
-    <header>
-      <div class="passport">
-        <figure class="photo">
-          <img src="me.jpg" alt="Ratn Govindam, smiling, in a navy suit" width="1024" height="929">
-          <i class="staple" aria-hidden="true"></i>
-        </figure>
-        <p class="scrawl me" aria-hidden="true">↑ that's me</p>
-      </div>
-
-      <div class="name">
-        <h1>Ratn Govindam</h1>
-        <p class="hindi" lang="hi">रत्न गोविन्दम</p>
-        <p class="role">Software Engineer</p>
-        <p class="intro">I built a timetable system for
-          <span class="circled">8,000+<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M62 5C30 1 6 9 5 21s22 17 49 16 43-9 41-19S74 4 40 7"/></svg></span>
-          students and faculty. <em>This one is mine.</em></p>
-      </div>
-
-      <svg class="stamp" viewBox="0 0 140 140" aria-hidden="true">
-        <defs><path id="ring" d="M70 70m-50 0a50 50 0 1 1 100 0a50 50 0 1 1-100 0"/></defs>
-        <circle cx="70" cy="70" r="64"/><circle cx="70" cy="70" r="38"/>
-        <text><textPath href="#ring" textLength="308">SAMASTIPUR ✦ BIHAR ✦ INDIA ✦</textPath></text>
-        <text class="mid" x="70" y="80" text-anchor="middle">रत्न</text>
-      </svg>
-    </header>
-
-    <p class="scrawl hint">tap to read more · drag anything, I'll re-fix the rest ↓</p>
-
-    <div class="table" id="table"></div>
-
-    <div class="below">
-      <div class="remarks">
-        <b>Remarks</b>
-        <p class="scrawl" id="remarks" role="status">every box has a story. go on, tap one.</p>
-        <button type="button" id="restore" hidden>restore printed copy</button>
-      </div>
-      <div class="sign">
-        <span>Ratn Govindam</span>
-        <b>(Signature)</b>
-      </div>
-    </div>
-
-    <footer>
-      <p><b>Tear off a slip</b> below, or write to
-        <a href="mailto:rg.ratn@gmail.com">rg.ratn@gmail.com</a> ·
-        <a href="https://github.com/RG-7" target="_blank" rel="noreferrer">GitHub</a> ·
-        <a href="https://www.linkedin.com/in/ratn/" target="_blank" rel="noreferrer">LinkedIn</a></p>
-      <div class="tabs" id="tabs"></div>
-    </footer>
-  </main>
-
-  <!-- The story behind each entry. Readable without JavaScript. -->
-  <section id="stories" aria-label="About each entry">
-    <article data-id="timetable">
-      <p class="tools">Go · Flutter · PostgreSQL</p>
-      <h2>Timetable Management System</h2>
-      <p class="figure"><b>8,000+</b> students and faculty</p>
-      <p>A timetable has to fit courses, faculty, rooms and time slots together without a single clash. This platform does that for institutional scheduling, and received about ₹20 lakh in institutional funding.</p>
-      <p>It covers timetable generation, teaching loads, role-based access, live changes, notifications and night permission requests.</p>
-    </article>
-    <article data-id="agent">
-      <p class="tools">Python · Playwright · PostgreSQL · pgvector</p>
-      <h2>AI Test Automation</h2>
-      <p class="figure"><b>14,000+</b> test cases</p>
-      <p>What if a test system understood what it was meant to check? AI agents take the test case and product knowledge, run the real application in a browser and judge the result, instead of relying only on hand-written scripts.</p>
-    </article>
-    <article data-id="army">
-      <p class="tools">Device security</p>
-      <h2>Banned App Check, Indian Army</h2>
-      <p class="figure"><b>250+</b> soldiers tested it</p>
-      <p>An application that identifies banned apps on a device, built for a setting where practical usability mattered a great deal.</p>
-    </article>
-    <article data-id="walker">
-      <p class="tools">Since July 2026 · Java · Spring Boot · Kafka</p>
-      <h2>Walker Digital Table Systems</h2>
-      <p class="figure"><b>&lt;1 s</b> down from 3–5 s</p>
-      <p>I work on enterprise backends, performance and test automation. In one effort, moving filtering closer to the database and adding caching with database fallbacks made operations roughly 70–80% faster.</p>
-    </article>
-    <article data-id="invory">
-      <p class="tools">In progress · Go · PostgreSQL · Redis</p>
-      <h2>Invory</h2>
-      <p>A medical supplier tracks expiry dates. An electrical distributor tracks wire sizes. Why should both use the same rigid product form?</p>
-      <p>Invory is a multi-tenant inventory platform I'm building, with flexible product fields, ledgers, permissions and tenant isolation.</p>
-    </article>
-    <article data-id="devagent">
-      <p class="tools">In progress · Java · Spring Boot · Local language models</p>
-      <h2>Developer Agent</h2>
-      <p>A personal experiment: an assistant that can understand a project, inspect files, use the terminal and investigate errors, with controlled execution.</p>
-    </article>
-    <article data-id="defronix">
-      <p class="tools">June 2023 to January 2024</p>
-      <h2>Defronix</h2>
-      <p>Cyber Security Analyst Intern. An early professional role that showed me computing from the security side.</p>
-    </article>
-    <article data-id="rapsapp">
-      <p class="tools">June to July 2024</p>
-      <h2>RAPSAPP</h2>
-      <p>Freelance Flutter developer, building mobile software outside my academic projects.</p>
-    </article>
-    <article data-id="sliet">
-      <p class="tools">2020 to 2023</p>
-      <h2>Diploma in Computer Science</h2>
-      <p>Sant Longowal Institute of Engineering and Technology. Where it started.</p>
-    </article>
-    <article data-id="btech">
-      <p class="tools">2023 to 2026</p>
-      <h2>B.Tech in Computer Science</h2>
-      <p class="figure"><b>7.45</b> CGPA</p>
-      <p>Thapar Institute of Engineering &amp; Technology.</p>
-    </article>
-  </section>
-
-  <dialog id="card" aria-label="About this entry">
-    <i class="pin mid" aria-hidden="true"></i>
-    <div id="card-body"></div>
-    <form method="dialog"><button autofocus>put it back</button></form>
-  </dialog>
-
-  <script src="solver.js"></script>
-  <script src="app.js"></script>
+  <noscript>
+    <h1>Ratn Govindam</h1>
+    <p>Software engineer from Samastipur, Bihar.
+      <a href="themes/notice-board/">See my work</a> or write to
+      <a href="mailto:rg.ratn@gmail.com">rg.ratn@gmail.com</a>.</p>
+  </noscript>
+  <script src="themes.js"></script>
 </body>
 </html>

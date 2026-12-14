@@ -1,10 +1,11 @@
 # ratn.fyi
 
-My portfolio: a timetable pinned to a notice board. Plain HTML, CSS and JavaScript, no build step.
+My portfolio, with a different look each day. Plain HTML, CSS and JavaScript, no build step.
 
-- `index.html`: the page, and the story behind each entry
-- `app.js`: the entries, dragging, cards and tear-off slips
-- `solver.js`: rearranges entries so none clash
-- `style.css`: the design
+- `themes.js`: the list of themes and which one shows today (changes at midnight in India)
+- `themes/<name>/`: one folder per theme
+- `content.js`: facts shared by the themes (the notice board still keeps its own text)
 
-Run it locally with `python3 -m http.server 4173`.
+To add a theme: make `themes/<name>/index.html`, load `../../themes.js` in it, and add one line to the list in `themes.js`.
+
+Run it with `python3 -m http.server 4173`. Preview any theme with `/?theme=<name>`.
