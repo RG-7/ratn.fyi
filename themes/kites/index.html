@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ratn Govindam — पतंग</title>
+  <meta name="description" content="Ratn Govindam, software engineer from Samastipur. Each kite is something they have built.">
+  <link rel="canonical" href="https://ratn.fyi">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amita:wght@700&family=Hind:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Ratn Govindam <span lang="hi">रत्न गोविन्दम</span></h1>
+    <p>Software engineer from Samastipur. Drag a kite around, tap it to read.</p>
+  </header>
+
+  <main>
+    <div class="stage">
+      <div class="sky" id="sky">
+        <svg id="strings" aria-hidden="true"></svg>
+        <div class="roofs" aria-hidden="true"></div>
+        <div class="spool" aria-hidden="true"></div>
+      </div>
+      <article id="card" aria-live="polite">
+        <p class="tag">पतंग · kite season</p>
+        <h2>Six kites in the air</h2>
+        <p>One has my face on it. The other five are things I've built.</p>
+      </article>
+    </div>
+
+    <section aria-labelledby="h-roofs">
+      <h2 id="h-roofs">Rooftops I've flown from</h2>
+      <ol id="stops"></ol>
+    </section>
+
+    <section class="send" aria-labelledby="h-send">
+      <h2 id="h-send">Tie a note to a kite</h2>
+      <form id="form">
+        <label for="note">Your message</label>
+        <textarea id="note" rows="3" required placeholder="Hello Ratn,"></textarea>
+        <button type="submit">Send it up</button>
+      </form>
+      <p id="sent" aria-live="polite">It opens in your email app, addressed to rg.ratn@gmail.com.</p>
+      <p class="links"><a href="https://github.com/RG-7" target="_blank" rel="noreferrer">GitHub</a> · <a href="https://www.linkedin.com/in/ratn/" target="_blank" rel="noreferrer">LinkedIn</a></p>
+    </section>
+  </main>
+
+  <script src="../../content.js"></script>
+  <script src="app.js"></script>
+  <script src="../../themes.js"></script>
+</body>
+</html>
