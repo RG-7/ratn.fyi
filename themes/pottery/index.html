@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ratn Govindam — the potter's wheel</title>
+  <meta name="description" content="Ratn Govindam, software engineer from Samastipur. Shape a pot, fire it, read what it carries.">
+  <link rel="canonical" href="https://ratn.fyi">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amita:wght@700&family=Arya:wght@700&family=Hind:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <p lang="hi">रत्न कुम्हार घर</p>
+    <h1>Ratn Govindam</h1>
+    <p>Software engineer from Samastipur. Take a lump of clay and make something of it.</p>
+  </header>
+
+  <main>
+    <div class="studio">
+      <canvas id="wheel" width="400" height="420" role="img" aria-label="Clay spinning on a potter's wheel. Drag its sides to shape it, or pick a shape below."></canvas>
+      <div class="shapes" id="shapes" role="group" aria-label="Ready shapes"></div>
+      <button type="button" id="fire">Fire this pot</button>
+      <p class="how">Drag the sides of the clay in or out.</p>
+    </div>
+
+    <article class="card" id="card" aria-live="polite"></article>
+  </main>
+
+  <section class="kiln" aria-labelledby="h-shelf">
+    <h2 id="h-shelf">Your shelf</h2>
+    <p id="count" aria-live="polite"></p>
+    <div class="shelf" id="shelf"></div>
+  </section>
+
+  <section aria-labelledby="h-clay">
+    <h2 id="h-clay">Where this clay came from</h2>
+    <ol id="layers"></ol>
+  </section>
+
+  <section class="commission" aria-labelledby="h-order">
+    <h2 id="h-order">Commission a pot</h2>
+    <form id="form">
+      <label for="note">Tell the potter what you need</label>
+      <textarea id="note" rows="4" required placeholder="Hello Ratn,"></textarea>
+      <button type="submit">Send it</button>
+    </form>
+    <p id="sent" aria-live="polite">It opens in your email app, addressed to rg.ratn@gmail.com.</p>
+    <p class="links"><a href="https://github.com/RG-7" target="_blank" rel="noreferrer">GitHub</a> · <a href="https://www.linkedin.com/in/ratn/" target="_blank" rel="noreferrer">LinkedIn</a></p>
+  </section>
+
+  <script src="../../content.js"></script>
+  <script src="app.js"></script>
+  <script src="../../themes.js"></script>
+</body>
+</html>

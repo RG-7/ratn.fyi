@@ -1,0 +1,81 @@
+/* Ink on old parchment. */
+:root {
+  --parch: #ead7a8;
+  --light: #f4e7c3;
+  --ink: #3a2410;
+  --red: #96301c;
+  --sea: #d8c89a;
+  --head: "IM Fell English SC", "Tiro Devanagari Hindi", serif;
+  --body: "IM Fell English", "Tiro Devanagari Hindi", Georgia, serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--parch) radial-gradient(ellipse at 20% 15%, rgba(255,246,214,.8), transparent 55%), radial-gradient(ellipse at 85% 80%, rgba(150,100,40,.28), transparent 55%); color: var(--ink); font: 19px/1.55 var(--body); overflow-x: hidden; box-shadow: inset 0 0 90px rgba(120,70,20,.35); }
+a { color: inherit; }
+button, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+
+header { text-align: center; padding: 20px 14px 16px; }
+h1 { font: 400 clamp(1.9rem, 5vw, 3.3rem)/1.2 var(--head); }
+
+main { width: min(1180px, 100% - 20px); margin: 0 auto; }
+.frame { border: 3px solid var(--ink); outline: 1px solid var(--ink); outline-offset: 5px; padding: 8px; background: repeating-linear-gradient(90deg, var(--ink) 0 26px, var(--light) 26px 52px); }
+.sea { overflow-x: auto; background: var(--sea) radial-gradient(ellipse at 50% 40%, #eadcb0, #cdb985); border: 2px solid var(--ink); }
+#chart { display: block; width: 100%; height: auto; }
+.wave { fill: none; stroke: var(--ink); stroke-width: 1.2; opacity: .35; }
+.rhumb { stroke: var(--ink); stroke-width: .6; opacity: .14; }
+.shallows { fill: none; stroke: var(--ink); stroke-width: 1; stroke-dasharray: 3 5; opacity: .6; }
+.land { fill: var(--light); stroke: var(--ink); stroke-width: 2.5; }
+.tuft, .mark, .serpent { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.mark > * { fill: var(--parch); }
+.mark > path { stroke-width: 2.4; }
+.isle { cursor: pointer; outline: 0; }
+.isle text { text-anchor: middle; fill: var(--ink); paint-order: stroke; stroke: var(--light); stroke-width: 5px; }
+.name { font: 400 23px var(--head); }
+.what { font: italic 400 18px var(--body); }
+.isle:hover .land, .isle:focus-visible .land { fill: #fff3cf; stroke-width: 4; }
+.here .land { fill: #f8d98a; stroke: var(--red); stroke-width: 4; }
+.route { fill: none; stroke: var(--red); stroke-width: 3; stroke-dasharray: 9 8; stroke-linecap: round; }
+.ship { fill: var(--ink); stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round; pointer-events: none; }
+.ship .sail { fill: #fff8e2; }
+.rose { fill: var(--ink); stroke: var(--ink); }
+.rose .soft { fill: var(--light); }
+.rose circle { fill: var(--red); }
+.rose text { text-anchor: middle; font: 400 24px var(--head); stroke: none; }
+.serpent circle { fill: var(--ink); }
+.serpent .ripple { opacity: .5; }
+.warn { text-anchor: middle; font: italic 400 19px var(--body); fill: var(--red); }
+
+.ports { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 20px 0 16px; }
+.ports button { background: var(--light); border: 2px solid var(--ink); border-radius: 30px; padding: 2px 16px; }
+.ports button[aria-pressed="true"] { background: var(--ink); color: var(--light); }
+
+.log { max-width: 760px; margin: 0 auto; background: var(--light); border: 2px solid var(--ink); outline: 1px solid var(--ink); outline-offset: 5px; padding: 22px 30px; min-height: 240px; text-align: center; box-shadow: 0 14px 24px rgba(90,55,15,.25); }
+.log img { width: 104px; height: 104px; object-fit: cover; object-position: 50% 20%; border-radius: 50%; border: 4px double var(--ink); filter: sepia(.45); }
+.tools { color: var(--red); font-style: italic; }
+h2 { font: 400 2.1rem/1.3 var(--head); }
+.figure b { font: 400 3.2rem/1.2 var(--head); color: var(--red); margin-right: 8px; }
+.next { margin-top: 14px; background: var(--red); color: var(--light); border: 0; border-radius: 30px; padding: 4px 26px; }
+
+section { width: min(1100px, 100% - 24px); margin: 56px auto 0; text-align: center; }
+#route { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin-top: 24px; background: linear-gradient(90deg, var(--red) 0 12px, transparent 12px) 0 22px / 22px 3px repeat-x; }
+.step { display: grid; place-items: center; width: 46px; height: 46px; margin: 0 auto 8px; background: var(--light); border: 3px double var(--ink); border-radius: 50%; font-family: var(--head); }
+#route h3 { font: 400 1.5rem/1.3 var(--head); }
+.hindi { color: var(--red); }
+.when { font-style: italic; }
+#route p:last-child { font-size: 1rem; line-height: 1.45; }
+.bottle { max-width: 520px; padding-bottom: 56px; }
+#form { display: grid; gap: 8px; margin: 14px 0 10px; text-align: left; }
+textarea { width: 100%; background: var(--light); border: 2px solid var(--ink); border-radius: 4px; padding: 10px 14px; resize: vertical; }
+#form button { justify-self: center; background: var(--ink); color: var(--light); border: 0; border-radius: 30px; padding: 6px 30px; }
+#sent { font-size: 1rem; font-style: italic; overflow-wrap: anywhere; }
+.links { margin-top: 12px; }
+
+@media (max-width: 760px) {
+  body { font-size: 17px; }
+  .frame { padding: 5px; }
+  /* the map keeps its size and is dragged about like a real one */
+  #chart { width: 700px; }
+  .log { padding: 18px; }
+  #route { grid-template-columns: 1fr; background: none; }
+}

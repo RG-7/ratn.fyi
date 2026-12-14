@@ -1,0 +1,70 @@
+/* A wooden window with iron bars, and July outside. */
+:root {
+  --wall: #c9d9c4;
+  --wood: #2f6b5e;
+  --ink: #16302d;
+  --cream: #fbf6e8;
+  --red: #b4452f;
+  --hand: "Kalam", cursive;
+  --body: "Hind", system-ui, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--wall); color: var(--ink); font: 17px/1.55 var(--body); overflow-x: hidden; }
+a { color: inherit; }
+button, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+
+header { display: flex; align-items: center; justify-content: center; gap: 16px; padding: 18px 16px; }
+header img { width: 74px; height: 74px; flex: none; object-fit: cover; object-position: 50% 20%; border-radius: 50%; border: 4px solid var(--cream); }
+h1 { font: 700 clamp(2rem, 5vw, 3.2rem)/1.2 var(--hand); }
+
+main { width: min(1040px, 100% - 24px); margin: 0 auto; }
+.window { position: relative; border: 16px solid var(--wood); border-radius: 6px; box-shadow: 0 0 0 4px #1e4a40, 0 20px 30px rgba(20,50,40,.3); }
+.glass { position: relative; aspect-ratio: 16 / 10; overflow: hidden; touch-action: pan-y; background: linear-gradient(#6f8d9c, #a9c0c4 65%); cursor: grab; user-select: none; }
+.outside, #rain, #fog { position: absolute; inset: 0; width: 100%; height: 100%; }
+#rain, #fog { pointer-events: none; }
+/* iron bars just beyond the glass, so the mist lies over them */
+.bars { position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(90deg, transparent 0 calc(25% - 7px), #24453e calc(25% - 7px) 25%) 0 0 / 100% 100%; -webkit-mask: linear-gradient(#000 0 66%, transparent 66%); mask: linear-gradient(#000 0 66%, transparent 66%); }
+.boat { position: absolute; left: var(--x); top: var(--y); translate: -50% -50%; width: 11%; min-width: 68px; background: none; border: 0; display: flex; flex-direction: column; align-items: center; animation: bob 3.4s ease-in-out infinite; z-index: 1; }
+.boat svg { display: block; width: 100%; height: auto; filter: drop-shadow(0 8px 4px rgba(10,30,40,.4)); }
+.boat span { font: 700 .9rem/1.5 var(--hand); background: rgba(251,246,232,.92); border-radius: 20px; padding: 0 10px; white-space: nowrap; }
+.boat[aria-pressed="true"] span { background: var(--ink); color: var(--cream); }
+.boat:hover svg, .boat:focus-visible svg { filter: drop-shadow(0 0 8px #fff); }
+@keyframes bob { 0%, 100% { rotate: -4deg; margin-top: 0; } 50% { rotate: 4deg; margin-top: 7px; } }
+
+.sill { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; background: #8a5a32; color: var(--cream); margin: 0 -10px; padding: 10px 20px; border-radius: 0 0 8px 8px; border-top: 6px solid #b07a48; font-weight: 700; }
+#clear { background: var(--cream); color: var(--ink); border: 0; border-radius: 30px; padding: 3px 18px; font-weight: 700; }
+
+.note { max-width: 720px; margin: 30px auto 0; min-height: 220px; background: var(--cream) repeating-linear-gradient(transparent 0 31px, rgba(47,107,94,.18) 31px 32px); padding: 24px 30px; rotate: -.6deg; box-shadow: 0 14px 24px rgba(20,50,40,.22); scroll-margin: 12px; }
+.note h2 { font: 700 2rem/1.35 var(--hand); }
+.tools { color: var(--red); font-weight: 700; font-size: .93rem; }
+.figure b { font: 700 3rem/1.3 var(--hand); color: var(--red); margin-right: 8px; }
+
+section { margin-top: 56px; text-align: center; }
+section h2 { font: 700 2.1rem/1.4 var(--hand); }
+#rains { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 20px; }
+#rains li { background: #35606b; color: var(--cream); border-radius: 50% 50% 14px 14px / 60px 60px 14px 14px; padding: 34px 14px 20px; }
+.when { font-weight: 700; color: #f2c14e; font-size: .9rem; }
+#rains h3 { font: 700 1.4rem/1.4 var(--hand); }
+#rains p { font-size: .93rem; line-height: 1.45; }
+.send { padding-bottom: 56px; }
+#form { display: grid; gap: 8px; max-width: 500px; margin: 14px auto 10px; text-align: left; }
+#form label { font-weight: 700; }
+textarea { width: 100%; background: var(--cream); border: 3px solid var(--wood); border-radius: 6px; padding: 10px 12px; resize: vertical; }
+#form button { justify-self: center; background: var(--wood); color: var(--cream); border: 0; border-radius: 30px; padding: 7px 30px; font-weight: 700; }
+#sent { font-size: .9rem; overflow-wrap: anywhere; }
+.links { margin-top: 12px; font-weight: 700; }
+
+@media (max-width: 700px) {
+  header { gap: 12px; padding: 14px 12px; }
+  header img { width: 56px; height: 56px; }
+  header p { font-size: .9rem; line-height: 1.4; }
+  .window { border-width: 9px; }
+  .glass { aspect-ratio: 3 / 4; }
+  .boat { left: var(--tx); top: var(--ty); min-width: 64px; }
+  .boat span { font-size: .75rem; padding: 0 7px; }
+  .note { padding: 18px; }
+  #rains { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }

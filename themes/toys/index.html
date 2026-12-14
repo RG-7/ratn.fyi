@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ratn Govindam — the toy shop</title>
+  <meta name="description" content="Ratn Govindam, software engineer from Samastipur. Wind up a toy to see what they built.">
+  <link rel="canonical" href="https://ratn.fyi">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amita:wght@700&family=Chewy&family=Hind:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="awning" aria-hidden="true"></div>
+  <header>
+    <p lang="hi">रत्न खिलौना घर</p>
+    <h1>Ratn's Toy Shop</h1>
+    <p>Ratn Govindam, software engineer from Samastipur. Every toy here is wound by hand.</p>
+  </header>
+
+  <main>
+    <section class="shelves" aria-label="Toys on the shelves" id="shelves"></section>
+
+    <div class="counter">
+      <div class="table">
+        <div id="toy" class="toy"></div>
+        <button type="button" id="key" aria-label="Turn the key">
+          <svg viewBox="-50 -50 100 100" aria-hidden="true"><g fill="#e8b23a" stroke="#5a3a10" stroke-width="4"><rect x="-6" y="-6" width="12" height="46" rx="4"/><path d="M0 0C-12-34-46-30-40-6C-36 10-14 12 0 0ZM0 0C12-34 46-30 40-6C36 10 14 12 0 0Z"/><circle r="9"/></g></svg>
+        </button>
+      </div>
+      <div class="spring" aria-hidden="true"><i id="spring"></i></div>
+      <p id="hint" aria-live="polite"></p>
+      <article class="tag" id="tag" aria-live="polite"></article>
+    </div>
+  </main>
+
+  <section class="made" aria-labelledby="h-made">
+    <h2 id="h-made">Where the shopkeeper was made</h2>
+    <ol id="blocks"></ol>
+  </section>
+
+  <section class="order" aria-labelledby="h-order">
+    <h2 id="h-order">Order something custom</h2>
+    <form id="form">
+      <label for="note">Order slip</label>
+      <textarea id="note" rows="4" required placeholder="Hello Ratn,"></textarea>
+      <button type="submit">Send the order</button>
+    </form>
+    <p id="sent" aria-live="polite">It opens in your email app, addressed to rg.ratn@gmail.com.</p>
+    <p class="links"><a href="https://github.com/RG-7" target="_blank" rel="noreferrer">GitHub</a> · <a href="https://www.linkedin.com/in/ratn/" target="_blank" rel="noreferrer">LinkedIn</a></p>
+  </section>
+
+  <script src="../../content.js"></script>
+  <script src="app.js"></script>
+  <script src="../../themes.js"></script>
+</body>
+</html>

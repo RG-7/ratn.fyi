@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ratn Govindam — the puppet show</title>
+  <meta name="description" content="Ratn Govindam, software engineer from Samastipur, told as a string puppet show.">
+  <link rel="canonical" href="https://ratn.fyi">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amita:wght@700&family=Modak&family=Hind:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <p lang="hi">कठपुतली का खेल</p>
+    <h1>Ratn Govindam</h1>
+    <p>Software engineer from Samastipur. You pull the strings.</p>
+  </header>
+
+  <main>
+    <div>
+      <div class="theatre">
+        <div class="frill" aria-hidden="true"></div>
+        <div class="stage" id="stage">
+          <svg id="scene" viewBox="0 0 400 440" role="img" aria-label="A string puppet. Move across the stage to make it walk, tap to make it jump.">
+            <g id="strings" stroke="#fff4d6" stroke-width="1.2" fill="none"><path/><path/><path/></g>
+            <g id="bar"><rect x="-70" y="8" width="140" height="10" rx="5" fill="#8a5a2b"/><rect x="-6" y="0" width="12" height="24" rx="4" fill="#8a5a2b"/></g>
+            <g id="body"></g>
+          </svg>
+          <div class="curtain left"></div><div class="curtain right"></div>
+          <div class="petals" id="petals" aria-hidden="true"></div>
+        </div>
+        <div class="boards" aria-hidden="true"></div>
+      </div>
+      <div class="acts" id="acts" role="group" aria-label="Acts"></div>
+    </div>
+
+    <article class="script" id="script" aria-live="polite"></article>
+  </main>
+
+  <section aria-labelledby="h-bill">
+    <h2 id="h-bill">The troupe's travels</h2>
+    <ol id="bill"></ol>
+  </section>
+
+  <section class="encore" aria-labelledby="h-encore">
+    <h2 id="h-encore">Liked the show?</h2>
+    <button type="button" id="clap">👏 Clap</button>
+    <p id="claps" aria-live="polite"></p>
+    <form id="form">
+      <label for="note">Call the puppeteer</label>
+      <textarea id="note" rows="4" required placeholder="Hello Ratn,"></textarea>
+      <button type="submit">Send it</button>
+    </form>
+    <p id="sent" aria-live="polite">It opens in your email app, addressed to rg.ratn@gmail.com.</p>
+    <p class="links"><a href="https://github.com/RG-7" target="_blank" rel="noreferrer">GitHub</a> · <a href="https://www.linkedin.com/in/ratn/" target="_blank" rel="noreferrer">LinkedIn</a></p>
+  </section>
+
+  <script src="../../content.js"></script>
+  <script src="app.js"></script>
+  <script src="../../themes.js"></script>
+</body>
+</html>

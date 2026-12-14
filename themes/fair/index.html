@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ratn Govindam — the village fair</title>
+  <meta name="description" content="Ratn Govindam, software engineer from Samastipur. Spin the giant wheel at the fair.">
+  <link rel="canonical" href="https://ratn.fyi">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amita:wght@700&family=Shrikhand&family=Hind:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bunting" aria-hidden="true"></div>
+  <header>
+    <p lang="hi">गाँव का मेला</p>
+    <h1>Ratn Govindam</h1>
+    <p>Software engineer from Samastipur. One ticket, six cabins: give the wheel a spin.</p>
+  </header>
+
+  <main>
+    <div>
+      <svg id="wheel" viewBox="0 0 500 560" role="img" aria-label="A giant wheel with six cabins. Drag to spin it, or use the buttons below."></svg>
+      <div class="tickets" id="tickets" role="group" aria-label="Cabins"></div>
+    </div>
+    <article class="ticket" id="card" aria-live="polite"></article>
+  </main>
+
+  <section aria-labelledby="h-stalls">
+    <h2 id="h-stalls">Fairs I've been through</h2>
+    <ol id="stalls"></ol>
+  </section>
+
+  <section class="announce" aria-labelledby="h-announce">
+    <h2 id="h-announce">📢 Make an announcement</h2>
+    <form id="form">
+      <label for="note">Attention please… say it to Ratn</label>
+      <textarea id="note" rows="4" required placeholder="Hello Ratn,"></textarea>
+      <button type="submit">Announce it</button>
+    </form>
+    <p id="sent" aria-live="polite">It opens in your email app, addressed to rg.ratn@gmail.com.</p>
+    <p class="links"><a href="https://github.com/RG-7" target="_blank" rel="noreferrer">GitHub</a> · <a href="https://www.linkedin.com/in/ratn/" target="_blank" rel="noreferrer">LinkedIn</a></p>
+  </section>
+
+  <script src="../../content.js"></script>
+  <script src="app.js"></script>
+  <script src="../../themes.js"></script>
+</body>
+</html>

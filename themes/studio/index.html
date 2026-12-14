@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ratn Govindam — Ratn Studio</title>
+  <meta name="description" content="Ratn Govindam, software engineer from Samastipur. Develop each photograph in the darkroom.">
+  <link rel="canonical" href="https://ratn.fyi">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amita:wght@700&family=Lobster+Two:ital,wght@1,700&family=Kalam:wght@400;700&family=Hind:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="sign">
+    <p lang="hi">रत्न स्टूडियो</p>
+    <h1>Ratn Govindam</h1>
+    <p>Software engineer from Samastipur · photos developed while you wait</p>
+  </header>
+
+  <main>
+    <section class="darkroom" aria-labelledby="h-dark">
+      <h2 id="h-dark">The darkroom</h2>
+      <p class="how">Take a blank print off the line.</p>
+      <div class="line" id="line"></div>
+      <div class="bench">
+        <div>
+          <div class="tray" id="tray"><p class="idle">The developer tray</p></div>
+          <button type="button" id="rock" disabled>Rock the tray</button>
+        </div>
+        <article class="back" id="back" aria-live="polite"></article>
+      </div>
+    </section>
+
+    <section class="album" aria-labelledby="h-album">
+      <h2 id="h-album">The family album</h2>
+      <ol id="album"></ol>
+    </section>
+
+    <section class="sitting" aria-labelledby="h-sitting">
+      <h2 id="h-sitting">Book a sitting</h2>
+      <form id="form">
+        <label for="note">Your message</label>
+        <textarea id="note" rows="4" required placeholder="Hello Ratn,"></textarea>
+        <button type="submit">Send it to the studio</button>
+      </form>
+      <p id="sent" aria-live="polite">It opens in your email app, addressed to rg.ratn@gmail.com.</p>
+      <p class="links"><a href="https://github.com/RG-7" target="_blank" rel="noreferrer">GitHub</a> · <a href="https://www.linkedin.com/in/ratn/" target="_blank" rel="noreferrer">LinkedIn</a></p>
+    </section>
+  </main>
+
+  <script src="../../content.js"></script>
+  <script src="app.js"></script>
+  <script src="../../themes.js"></script>
+</body>
+</html>

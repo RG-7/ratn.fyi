@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ratn Govindam — you have mail</title>
+  <meta name="description" content="Ratn Govindam, software engineer from Samastipur. Six letters are waiting for you.">
+  <link rel="canonical" href="https://ratn.fyi">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arbutus+Slab&family=Kalam:wght@400;700&family=Special+Elite&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <p class="sign"><span lang="hi">डाकघर</span> Post Office</p>
+    <h1>Ratn Govindam</h1>
+    <p>Software engineer from Samastipur. <b id="unread"></b></p>
+  </header>
+
+  <main>
+    <div class="room">
+      <div class="rack" id="rack" role="group" aria-label="Letters in the sorting rack"></div>
+      <section class="table" id="table" aria-live="polite" aria-label="Reading table"></section>
+    </div>
+
+    <section class="telegram" aria-labelledby="h-tar">
+      <h2 id="h-tar"><span lang="hi">तार</span> Telegram</h2>
+      <p class="head">To you. From Ratn. The road so far.</p>
+      <ol id="wire"></ol>
+    </section>
+
+    <section class="post" aria-labelledby="h-post">
+      <h2 id="h-post">Write back</h2>
+      <div class="desk">
+        <form id="form">
+          <label for="note">Your letter</label>
+          <textarea id="note" rows="6" required placeholder="Dear Ratn,"></textarea>
+          <button type="submit">Drop it in the box</button>
+        </form>
+        <div class="box" id="box" aria-hidden="true"><span class="slot"></span><span class="plate" lang="hi">पत्र पेटी</span></div>
+      </div>
+      <p id="sent" aria-live="polite">It opens in your email app, addressed to rg.ratn@gmail.com.</p>
+      <p class="links"><a href="https://github.com/RG-7" target="_blank" rel="noreferrer">GitHub</a> · <a href="https://www.linkedin.com/in/ratn/" target="_blank" rel="noreferrer">LinkedIn</a></p>
+    </section>
+  </main>
+
+  <script src="../../content.js"></script>
+  <script src="app.js"></script>
+  <script src="../../themes.js"></script>
+</body>
+</html>

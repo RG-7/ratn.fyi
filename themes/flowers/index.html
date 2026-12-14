@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ratn Govindam — the flower market</title>
+  <meta name="description" content="Ratn Govindam, software engineer from Samastipur. Pick flowers and thread a garland of their work.">
+  <link rel="canonical" href="https://ratn.fyi">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amita:wght@700&family=Rozha+One&family=Hind:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <p lang="hi">रत्न फूल भंडार</p>
+    <h1>Ratn Govindam</h1>
+    <p>Software engineer from Samastipur. Fresh every morning: pick a flower, thread a garland.</p>
+  </header>
+
+  <main>
+    <section class="stall" aria-labelledby="h-stall">
+      <h2 id="h-stall">The baskets</h2>
+      <div class="baskets" id="baskets"></div>
+    </section>
+
+    <div class="work">
+      <div class="thread">
+        <svg id="garland" viewBox="0 0 400 300" role="img" aria-label="Your garland"></svg>
+        <p id="count" aria-live="polite"></p>
+        <div class="doing">
+          <button type="button" id="hang" hidden>Hang it on the door</button>
+          <button type="button" id="again" hidden>Thread a new one</button>
+        </div>
+      </div>
+      <article class="slip" id="slip" aria-live="polite"></article>
+    </div>
+  </main>
+
+  <section class="fields" aria-labelledby="h-fields">
+    <h2 id="h-fields">The fields these grew in</h2>
+    <ol id="fields"></ol>
+  </section>
+
+  <section class="order" aria-labelledby="h-order">
+    <h2 id="h-order">Send a note with flowers</h2>
+    <form id="form">
+      <label for="note">Your note</label>
+      <textarea id="note" rows="4" required placeholder="Hello Ratn,"></textarea>
+      <button type="submit">Send it</button>
+    </form>
+    <p id="sent" aria-live="polite">It opens in your email app, addressed to rg.ratn@gmail.com.</p>
+    <p class="links"><a href="https://github.com/RG-7" target="_blank" rel="noreferrer">GitHub</a> · <a href="https://www.linkedin.com/in/ratn/" target="_blank" rel="noreferrer">LinkedIn</a></p>
+  </section>
+
+  <script src="../../content.js"></script>
+  <script src="app.js"></script>
+  <script src="../../themes.js"></script>
+</body>
+</html>

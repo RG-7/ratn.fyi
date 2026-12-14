@@ -1,0 +1,77 @@
+/* A potter's yard: limewashed wall, clay, a brick kiln. */
+:root {
+  --lime: #efe3cc;
+  --clay: #b5522b;
+  --deep: #4a2416;
+  --ink: #2e1a0f;
+  --head: "Arya", Georgia, serif;
+  --body: "Hind", system-ui, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--lime) radial-gradient(ellipse at 15% 20%, rgba(255,255,255,.7), transparent 50%), radial-gradient(ellipse at 85% 60%, rgba(181,82,43,.18), transparent 55%); color: var(--ink); font: 17px/1.55 var(--body); overflow-x: hidden; }
+a { color: inherit; }
+button, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid #1f5fbf; outline-offset: 3px; }
+
+header { text-align: center; padding: 18px 16px; }
+header [lang="hi"] { font: 700 1.8rem/1.45 "Amita", var(--body); color: var(--clay); }
+h1 { font: 700 clamp(2.6rem, 7vw, 4.4rem)/1.1 var(--head); }
+
+main { width: min(1040px, 100% - 20px); margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 30px; align-items: center; }
+.studio { text-align: center; }
+#wheel { display: block; width: 100%; max-width: 420px; height: auto; margin: 0 auto; touch-action: pan-y; cursor: grab; }
+#wheel:active { cursor: grabbing; }
+.firing { animation: kiln .9s ease-out; }
+@keyframes kiln { 30% { filter: drop-shadow(0 0 26px #ff8a1f) brightness(1.35) saturate(1.6); } }
+.shapes { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin: 6px 0 12px; }
+.shapes button { background: none; border: 2px solid var(--deep); border-radius: 30px; padding: 2px 18px; font-weight: 700; }
+#fire { background: var(--clay); color: #fff; border: 0; border-radius: 30px; padding: 8px 36px; font: 700 1.35rem var(--head); box-shadow: 0 5px 0 var(--deep); }
+#fire:active { translate: 0 4px; box-shadow: 0 1px 0 var(--deep); }
+.how { font-size: .93rem; margin-top: 14px; opacity: .8; }
+
+.card { background: #fffaf0; border-radius: 4px 40px 4px 40px; border: 2px solid var(--deep); padding: 28px 32px; min-height: 340px; box-shadow: 10px 10px 0 rgba(181,82,43,.28); scroll-margin: 10px; }
+.card img { width: 108px; height: 108px; object-fit: cover; object-position: 50% 20%; border-radius: 50%; border: 5px solid var(--clay); margin-bottom: 8px; }
+.tools { color: var(--clay); font-weight: 700; font-size: .93rem; }
+.card h2 { font: 700 2.1rem/1.3 var(--head); margin-bottom: 8px; }
+.figure b { font: 700 3.2rem/1.2 var(--head); color: var(--clay); margin-right: 8px; }
+.wait { font: 700 1.5rem/1.5 var(--head); text-align: center; padding-top: 80px; }
+
+section { width: min(1040px, 100% - 24px); margin: 56px auto 0; text-align: center; }
+section h2 { font: 700 2.2rem/1.3 var(--head); }
+/* shelf in a brick kiln wall */
+.shelf { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 14px; padding: 18px 14px 14px; border-radius: 120px 120px 8px 8px / 50px 50px 8px 8px; border: 8px solid #8e3c1f;
+  background: linear-gradient(90deg, transparent 58px, #7a3219 58px 61px, transparent 61px) 0 0 / 61px 26px, linear-gradient(transparent 23px, #7a3219 23px) 0 0 / 61px 26px, #a94a26; }
+.slot { background: none; border: 0; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; min-width: 0; }
+.place { display: block; width: 100%; height: 110px; border-bottom: 10px solid #d8b077; }
+.place:empty::after { content: ""; display: block; width: 46%; height: 60px; margin: 40px auto 0; border: 2px dashed rgba(255,240,215,.7); border-radius: 40% 40% 30% 30%; }
+.place svg { display: block; width: 100%; height: 100%; }
+.label { background: var(--lime); border-radius: 4px; padding: 0 8px; margin-top: 8px; font-weight: 700; font-size: .9rem; white-space: nowrap; }
+.slot[aria-pressed="true"] .label { background: #ffd36b; }
+#layers { list-style: none; display: grid; margin-top: 18px; border-radius: 10px; overflow: hidden; text-align: left; }
+/* the stops as layers of earth, oldest at the bottom */
+#layers li { display: grid; grid-template-columns: 190px 140px 1fr; gap: 12px; align-items: baseline; padding: 16px 22px; color: #fff3e0; }
+#layers li:nth-child(1) { order: 4; background: #4a2416; }
+#layers li:nth-child(2) { order: 3; background: #6e341c; }
+#layers li:nth-child(3) { order: 2; background: #8e4524; }
+#layers li:nth-child(4) { order: 1; background: #a85a30; }
+#layers h3 { font: 700 1.5rem/1.3 var(--head); }
+.when { font-weight: 700; color: #ffd36b; font-size: .92rem; }
+.commission { max-width: 500px; padding-bottom: 56px; }
+#form { display: grid; gap: 8px; margin: 14px 0 10px; text-align: left; }
+#form label { font-weight: 700; }
+textarea { width: 100%; background: #fffaf0; border: 3px solid var(--deep); border-radius: 4px 20px 4px 20px; padding: 10px 14px; resize: vertical; }
+#form button { justify-self: center; background: var(--deep); color: var(--lime); border: 0; border-radius: 30px; padding: 7px 34px; font-weight: 700; }
+#sent { font-size: .9rem; overflow-wrap: anywhere; }
+.links { margin-top: 12px; font-weight: 700; }
+
+@media (max-width: 860px) {
+  main { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .card { min-height: 0; padding: 22px 20px; }
+  .wait { padding: 10px 0; }
+  .shelf { grid-template-columns: repeat(3, 1fr); border-radius: 60px 60px 8px 8px / 30px 30px 8px 8px; }
+  .place { height: 86px; }
+  .place:empty::after { height: 48px; margin-top: 28px; }
+  #layers li { grid-template-columns: 1fr; gap: 2px; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }

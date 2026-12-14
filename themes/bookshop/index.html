@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ratn Govindam — the bookshop</title>
+  <meta name="description" content="Ratn Govindam, software engineer from Samastipur. Pull a book off the shelf and read.">
+  <link rel="canonical" href="https://ratn.fyi">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amita:wght@700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Caveat:wght@700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <p lang="hi">रत्न पुस्तक भंडार</p>
+    <h1>Ratn Govindam</h1>
+    <p>Software engineer from Samastipur. New and second-hand stories, read here for free.</p>
+  </header>
+
+  <main>
+    <div class="bookcase">
+      <button type="button" class="cat" id="cat" aria-label="The shop cat">
+        <svg viewBox="0 0 160 70" aria-hidden="true"><g fill="#d9893a" stroke="#3b2210" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path class="tail" d="M128 52q34 4 22-20q-6 2-4 9q4 8-18 4z"/><path d="M30 62Q22 24 78 22t58 40z"/><path d="M14 44L12 18l16 12q8-3 16 0l14-12l-2 28q-2 16-22 16T14 44z"/><path d="M80 26l-4 12M98 27l-3 12M115 33l-6 10" fill="none"/></g><g class="shut" fill="none" stroke="#3b2210" stroke-width="3" stroke-linecap="round"><path d="M22 42q5 4 10 0M42 42q5 4 10 0"/></g><g class="open" fill="#3b2210"><circle cx="27" cy="42" r="3.5"/><circle cx="47" cy="42" r="3.5"/></g><path d="M34 50l3 3l3-3" fill="none" stroke="#3b2210" stroke-width="2.5"/></svg>
+        <span id="purr" aria-live="polite"></span>
+      </button>
+      <div class="shelf" id="shelf" role="group" aria-label="Books"></div>
+    </div>
+
+    <div class="book" id="book">
+      <div class="page left" id="left"></div>
+      <div class="page right" id="right" aria-live="polite"></div>
+    </div>
+    <div class="turning">
+      <button type="button" id="back">← Previous page</button>
+      <button type="button" id="next">Turn the page →</button>
+    </div>
+  </main>
+
+  <section aria-labelledby="h-marks">
+    <h2 id="h-marks">Where the bookmarks are</h2>
+    <ol id="marks"></ol>
+  </section>
+
+  <section class="guest" aria-labelledby="h-guest">
+    <h2 id="h-guest">Sign the shop's guest book</h2>
+    <form id="form">
+      <label for="note">Write something</label>
+      <textarea id="note" rows="4" required placeholder="Hello Ratn,"></textarea>
+      <button type="submit">Sign and send</button>
+    </form>
+    <p id="sent" aria-live="polite">It opens in your email app, addressed to rg.ratn@gmail.com.</p>
+    <p class="links"><a href="https://github.com/RG-7" target="_blank" rel="noreferrer">GitHub</a> · <a href="https://www.linkedin.com/in/ratn/" target="_blank" rel="noreferrer">LinkedIn</a></p>
+  </section>
+
+  <script src="../../content.js"></script>
+  <script src="app.js"></script>
+  <script src="../../themes.js"></script>
+</body>
+</html>

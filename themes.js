@@ -17,7 +17,21 @@
     { id: "library", name: "Library cards" },
     { id: "truck", name: "Truck art" },
     { id: "radio", name: "Old radio" },
-    { id: "stars", name: "Night sky" }
+    { id: "stars", name: "Night sky" },
+    { id: "post", name: "Post office" },
+    { id: "carrom", name: "Carrom board" },
+    { id: "madhubani-train", name: "Madhubani train" },
+    { id: "studio", name: "Photo studio" },
+    { id: "puppet", name: "Puppet show" },
+    { id: "map", name: "Vintage map" },
+    { id: "monsoon", name: "Monsoon window" },
+    { id: "arcade", name: "Arcade machine" },
+    { id: "toys", name: "Toy shop" },
+    { id: "flowers", name: "Flower market" },
+    { id: "fair", name: "Village fair" },
+    { id: "bookshop", name: "Bookshop" },
+    { id: "music", name: "Music studio" },
+    { id: "pottery", name: "Potter's wheel" }
   ];
 
   // Changes at midnight in India, whoever is visiting.

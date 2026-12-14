@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ratn Govindam — your strike</title>
+  <meta name="description" content="Ratn Govindam, software engineer from Samastipur. Play carrom and pocket each project.">
+  <link rel="canonical" href="https://ratn.fyi">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Hind:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <img src="../../me.jpg" alt="Ratn Govindam" width="1024" height="929">
+    <div>
+      <h1>Ratn Govindam</h1>
+      <p>Software engineer from Samastipur. Your strike.</p>
+    </div>
+  </header>
+
+  <main>
+    <div class="play">
+      <canvas id="board" width="600" height="600" role="img" aria-label="Carrom board"></canvas>
+      <p class="how">Drag back anywhere on the board and let go to strike.</p>
+      <div class="controls">
+        <label>Striker <input type="range" id="place" min="170" max="430" value="300"></label>
+        <label>Aim <input type="range" id="aim" min="-80" max="80" value="0"></label>
+        <label>Power <input type="range" id="power" min="20" max="100" value="80"></label>
+        <button type="button" id="strike">Strike</button>
+      </div>
+    </div>
+
+    <aside>
+      <article id="card" aria-live="polite"></article>
+      <h2 class="small">The coins</h2>
+      <p class="hint">Pocket one, or just tap it here to read.</p>
+      <ul id="coins"></ul>
+      <button type="button" id="rack">Set the board again</button>
+    </aside>
+  </main>
+
+  <section aria-labelledby="h-rounds">
+    <h2 id="h-rounds">Boards played so far</h2>
+    <ol id="rounds"></ol>
+  </section>
+
+  <section class="challenge" aria-labelledby="h-challenge">
+    <h2 id="h-challenge">Up for a game?</h2>
+    <form id="form">
+      <label for="note">Your message</label>
+      <textarea id="note" rows="4" required placeholder="Hello Ratn,"></textarea>
+      <button type="submit">Send the challenge</button>
+    </form>
+    <p id="sent" aria-live="polite">It opens in your email app, addressed to rg.ratn@gmail.com.</p>
+    <p class="links"><a href="https://github.com/RG-7" target="_blank" rel="noreferrer">GitHub</a> · <a href="https://www.linkedin.com/in/ratn/" target="_blank" rel="noreferrer">LinkedIn</a></p>
+  </section>
+
+  <script src="../../content.js"></script>
+  <script src="app.js"></script>
+  <script src="../../themes.js"></script>
+</body>
+</html>
