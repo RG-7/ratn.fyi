@@ -14,7 +14,8 @@
     { id: "blueprint", name: "Blueprint" },
     { id: "kites", name: "Kite flying" },
     { id: "chai", name: "Chai stall" },
-    { id: "library", name: "Library cards" }
+    { id: "library", name: "Library cards" },
+    { id: "truck", name: "Truck art" }
   ];
 
   // Changes at midnight in India, whoever is visiting.
