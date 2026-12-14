@@ -12,7 +12,8 @@
     { id: "stamps", name: "Postage stamps" },
     { id: "cinema", name: "Cinema poster" },
     { id: "blueprint", name: "Blueprint" },
-    { id: "kites", name: "Kite flying" }
+    { id: "kites", name: "Kite flying" },
+    { id: "chai", name: "Chai stall" }
   ];
 
   // Changes at midnight in India, whoever is visiting.
