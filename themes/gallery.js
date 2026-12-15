@@ -9,13 +9,21 @@
     if (text) el.textContent = text;
     return el;
   };
-  const shot = (theme, eager) => {
+  // two sizes of each screenshot: -s is 360px wide, the other 720px
+  const shot = (theme, size) => {
     const img = make("img");
-    img.src = `shots/${theme.id}.jpg`;
+    if (size === "fit") {
+      img.sizes = "(max-width: 600px) 94vw, (max-width: 900px) 47vw, 380px";
+      img.srcset = `shots/${theme.id}-s.webp 360w, shots/${theme.id}.webp 720w`;
+    }
     img.alt = "";
     img.width = 720;
     img.height = 450;
-    if (!eager) img.loading = "lazy";
+    img.decoding = "async";
+    if (size === "large") img.fetchPriority = "high";
+    else img.loading = "lazy";
+    // set last, so the settings above apply to the download
+    img.src = `shots/${theme.id}${size === "large" ? "" : "-s"}.webp`;
     return img;
   };
   // dates are plain calendar dates, so format them in UTC
@@ -35,7 +43,7 @@
     make("span", "enter", "Step inside →")
   );
   $("today").href = `${current.id}/`;
-  $("today").append(shot(current, true), words);
+  $("today").append(shot(current, "large"), words);
 
   /* ---------- the month ---------- */
   let year = now.year, month = now.month;
@@ -55,7 +63,7 @@
       link.href = `${theme.id}/`;
       link.title = theme.name;
       link.setAttribute("aria-label", `${say(year, month, day, { day: "numeric", month: "long" })}: ${theme.name}`);
-      link.append(shot(theme), make("b", "", String(day)), make("span", "", theme.name));
+      link.append(shot(theme, "small"), make("b", "", String(day)), make("span", "", theme.name));
       cell.append(link);
       cells.push(cell);
     });
@@ -89,7 +97,7 @@
     const link = make("a");
     link.href = `${theme.id}/`;
     const frame = make("span", "frame");
-    frame.append(shot(theme));
+    frame.append(shot(theme, "fit"));
     const words = make("span", "words");
     words.append(
       make("strong", "", theme.name),
