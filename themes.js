@@ -107,6 +107,11 @@
     const asked = new URLSearchParams(location.search).get("theme");
     const theme = THEMES.find(t => t.id === asked) || todaysTheme();
     const folder = `themes/${theme.id}/`;
+    // start these now, side by side with the page that asks for them
+    for (const [href, as] of [[`${folder}style.css`, "style"], ["content.js", "script"], [`${folder}app.js`, "script"]]) {
+      const link = Object.assign(document.createElement("link"), { rel: "preload", href, as });
+      document.head.append(link);
+    }
     try {
       const response = await fetch(folder);
       if (!response.ok) throw new Error(response.status);

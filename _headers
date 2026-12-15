@@ -1,0 +1,7 @@
+# Let browsers keep the pictures for a day instead of asking again each time.
+/me.jpg
+  Cache-Control: public, max-age=86400
+/favicon.svg
+  Cache-Control: public, max-age=86400
+/themes/shots/*
+  Cache-Control: public, max-age=86400
